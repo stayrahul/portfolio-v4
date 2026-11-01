@@ -11,11 +11,22 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/"],
       },
       {
-        userAgent: ["Googlebot", "Bingbot", "Applebot", "DuckDuckBot", "Yandex", "Baiduspider"],
-        allow: "/",
-      },
-      {
-        userAgent: ["GPTBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "anthropic-ai", "Google-Extended"],
+        userAgent: [
+          "Googlebot",
+          "Bingbot",
+          "Applebot",
+          "DuckDuckBot",
+          "Yandex",
+          "Baiduspider",
+          "GPTBot",
+          "ChatGPT-User",
+          "PerplexityBot",
+          "ClaudeBot",
+          "anthropic-ai",
+          "Google-Extended",
+          "cohere-ai",
+          "CCBot"
+        ],
         allow: "/",
       },
     ],

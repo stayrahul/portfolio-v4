@@ -1,133 +1,125 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
-import { navItems } from "@/data/portfolioData";
+import { useState } from "react";
 import Link from "next/link";
-import { useState, useEffect } from "react";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, FileText } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { navItems, selfData } from "@/data/portfolioData";
+import { ResumeModal } from "./ResumeModal";
 
 export const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    let last = false;
-    const handleScroll = () => {
-      const isScrolled = window.scrollY > 25;
-      if (isScrolled !== last) {
-        last = isScrolled;
-        setScrolled(isScrolled);
-      }
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const handleNavClick = () => {
-    setMobileMenuOpen(false);
-  };
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
 
   return (
     <>
-      <div className="fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 z-50 w-full max-w-4xl px-3 sm:px-4 pointer-events-none">
-        <header
-          className={`mx-auto flex items-center justify-between pointer-events-auto py-2 px-4 sm:py-2.5 sm:px-5 rounded-full transition-all duration-300 specular-border ${
-            scrolled
-              ? "bg-[#050a14]/90 backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
-              : "bg-white/[0.03] backdrop-blur-md border border-white/[0.08]"
-          }`}
-        >
-          {/* Logo */}
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[#09090b]/80 backdrop-blur-md border-b border-white/[0.06] transition-colors">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
+          {/* Logo / Name */}
           <Link
             href="/"
-            onClick={handleNavClick}
-            className="flex items-center gap-1 z-10 group"
+            className="flex items-baseline gap-2 group"
           >
-            <span className="text-base sm:text-lg font-black tracking-tighter">
-              <span className="bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">
-                stay
-              </span>
-              <span className="text-white/95 group-hover:text-white transition-colors">
-                rahul
-              </span>
-              <span className="text-sky-400 ml-[1px]">.</span>
+            <span className="text-sm font-semibold text-zinc-100 group-hover:text-white transition-colors tracking-tight">
+              {selfData.name}
+            </span>
+            <span className="text-xs text-zinc-500 font-mono hidden sm:inline">
+              / stayrahul
             </span>
           </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-0.5">
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-6">
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 href={item.link}
-                className="px-3 py-1.5 rounded-full text-[11px] font-medium tracking-wider uppercase text-white/60 hover:text-white hover:bg-white/[0.06] transition-colors"
+                className="text-xs text-zinc-400 hover:text-zinc-100 transition-colors tracking-wide"
               >
                 {item.name}
               </Link>
             ))}
           </nav>
 
-          {/* Right side controls */}
-          <div className="flex items-center gap-2 sm:gap-3 z-10">
-            {/* Contact CTA */}
-            <Link
-              href="/contact"
-              className="hidden sm:flex glass-btn-primary px-3.5 py-1.5 text-[11px] uppercase tracking-wider group"
+          {/* Right Actions */}
+          <div className="flex items-center gap-3">
+            <a
+              href={selfData.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-1.5 text-zinc-400 hover:text-white transition-colors"
+              aria-label="GitHub Profile"
             >
-              <span>Contact</span>
-              <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-            </Link>
+              <FaGithub size={15} />
+            </a>
+            <a
+              href={selfData.socials.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-1.5 text-zinc-400 hover:text-white transition-colors hidden sm:block"
+              aria-label="LinkedIn Profile"
+            >
+              <FaLinkedin size={15} />
+            </a>
 
-            {/* Mobile Hamburger */}
             <button
-              className="md:hidden text-white/80 p-2 rounded-full hover:bg-white/[0.08] transition-colors cursor-pointer active:scale-95"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle menu"
+              onClick={() => setIsResumeOpen(true)}
+              className="btn-secondary text-xs py-1.5 px-3 rounded-md"
             >
-              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+              <FileText size={13} />
+              <span>Resume</span>
+            </button>
+
+            {/* Mobile Toggle */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-1.5 text-zinc-400 hover:text-white md:hidden"
+              aria-label="Toggle Navigation Menu"
+            >
+              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
-        </header>
-      </div>
+        </div>
 
-      {/* Mobile Menu Overlay */}
-      <AnimatePresence>
+        {/* Mobile Menu Dropdown */}
         {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
-            className="fixed inset-0 z-40 bg-[#050a14]/98 backdrop-blur-2xl flex flex-col items-center justify-center gap-6 md:hidden px-6"
-          >
-            <Link
-              href="/"
-              onClick={handleNavClick}
-              className="text-xl font-bold tracking-tight text-white/80 hover:text-sky-300 transition-colors py-1 cursor-pointer active:text-sky-400"
-            >
-              Home
-            </Link>
-            {navItems.map((item) => (
+          <div className="md:hidden border-b border-white/[0.08] bg-[#09090b] px-5 py-4 space-y-3">
+            <nav className="flex flex-col space-y-2">
               <Link
-                key={item.name}
-                href={item.link}
-                onClick={handleNavClick}
-                className="text-xl font-bold tracking-tight text-white/80 hover:text-sky-300 transition-colors py-1 cursor-pointer active:text-sky-400"
+                href="/"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-sm text-zinc-300 hover:text-white py-1"
               >
-                {item.name}
+                Home
               </Link>
-            ))}
+              {navItems.map((item) => (
+                <Link
+                  key={item.name}
+                  href={item.link}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-sm text-zinc-300 hover:text-white py-1"
+                >
+                  {item.name}
+                </Link>
+              ))}
+            </nav>
 
-            <Link
-              href="/contact"
-              onClick={handleNavClick}
-              className="mt-4 text-xs font-semibold uppercase tracking-widest text-[#050a14] bg-sky-400 px-8 py-3.5 rounded-full shadow-[0_0_20px_rgba(56,189,248,0.4)] active:scale-95 transition-transform"
-            >
-              Get in Touch
-            </Link>
-          </motion.div>
+            <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between">
+              <span className="text-xs text-zinc-500 font-mono">Available for projects</span>
+              <Link
+                href="/contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-xs text-zinc-200 hover:text-white flex items-center gap-1 font-medium"
+              >
+                <span>Get in touch</span>
+                <ArrowUpRight size={12} />
+              </Link>
+            </div>
+          </div>
         )}
-      </AnimatePresence>
+      </header>
+
+      <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
     </>
   );
 };

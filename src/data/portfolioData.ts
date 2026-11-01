@@ -62,11 +62,11 @@ export const selfData = {
   fullName: "Rahul Kushwaha (stayrahul)",
   roles: [
     "Full-Stack Developer",
-    "Creative Coder & Vibecoder",
-    "UI/UX Architect",
+    "Creative Technologist",
+    "UI/UX Designer",
     "BCSIT Student"
   ],
-  bio: "Hi, I'm Rahul Kushwaha (@stayrahul) — a passionate full-stack developer, creative coder, and vibe coder based in Nepal. Currently pursuing BCSIT at Quest International College, Lalitpur. I build immersive, lightning-fast web applications with clean design aesthetics.",
+  bio: "Rahul Kushwaha (@stayrahul) is a full-stack developer based in Nepal, currently pursuing BCSIT at Quest International College, Lalitpur. He builds thoughtful web products with a strong eye for design and usability.",
   email: "rahul7926963@gmail.com",
   phone: "+977 9822228722",
   socials: {
@@ -142,29 +142,29 @@ export const statsData: StatItem[] = [
   {
     id: 1,
     value: "15+",
-    label: "Projects & Builds",
-    subtext: "Commercial portals, AI apps & active systems",
+    label: "Projects Built",
+    subtext: "Commercial client portals, full-stack systems, and utilities",
     iconName: "Code2"
   },
   {
     id: 2,
-    value: "100%",
-    label: "Modern Stack",
-    subtext: "Next.js 16, React 19 & TypeScript",
+    value: "BCSIT",
+    label: "Undergraduate",
+    subtext: "Quest International College, affiliated with Pokhara University",
     iconName: "Sparkles"
   },
   {
     id: 3,
-    value: "14+",
-    label: "Core Technologies",
-    subtext: "Full-stack, UI/UX & AI systems",
+    value: "2+ Yrs",
+    label: "Hands-on Experience",
+    subtext: "Building with React, Next.js, Node.js, and TypeScript",
     iconName: "Layers"
   },
   {
     id: 4,
-    value: "99.9%",
-    label: "Performance Score",
-    subtext: "Fast, responsive & accessible",
+    value: "100%",
+    label: "Design-Minded",
+    subtext: "Responsive, accessible, and fast by default",
     iconName: "Zap"
   }
 ];
@@ -172,31 +172,31 @@ export const statsData: StatItem[] = [
 export const skillsData = [
   "React.js", "Next.js", "TypeScript", "Tailwind CSS", 
   "Framer Motion", "Node.js", "MongoDB", "Express.js", 
-  "JavaScript", "HTML5", "CSS3", "Git", "Figma", "Web Audio API", "Google Gemini AI"
+  "JavaScript", "HTML5", "CSS3", "Git", "Figma", "PostgreSQL", "REST APIs"
 ];
 
 export const experienceData = [
-  { id: 1, title: "Full-Stack Developer" },
-  { id: 2, title: "Creative Coder & Vibecoder" },
-  { id: 3, title: "UI/UX Architect" },
-  { id: 4, title: "AI & LLM Explorer" },
-  { id: 5, title: "Next.js 16 Specialist" },
-  { id: 6, title: "Open Source Contributor" },
-  { id: 7, title: "Frontend Craftsman" },
-  { id: 8, title: "BCSIT Scholar" }
+  { id: 1, title: "Full-Stack Web Development" },
+  { id: 2, title: "UI/UX & Design Systems" },
+  { id: 3, title: "Next.js & React Architecture" },
+  { id: 4, title: "REST APIs & Databases" },
+  { id: 5, title: "Performance & Accessibility" },
+  { id: 6, title: "Open Source Collaboration" },
+  { id: 7, title: "Client Web Solutions" },
+  { id: 8, title: "Computer Science (BCSIT)" }
 ];
 
 export const journeyMilestones: JourneyMilestone[] = [
   {
     id: 1,
     period: "2025 — Present",
-    role: "Creative Developer & Vibe Coder",
+    role: "Creative Developer",
     companyOrFocus: "Portfolio v4 & AI Prototypes",
-    description: "Architecting high-aesthetic, ultra-fast web experiences utilizing Next.js 16, Tailwind CSS v4, Framer Motion, and AI assistant interfaces.",
+    description: "Building focused web experiences with Next.js, Tailwind CSS, Framer Motion, and a close attention to interaction design.",
     highlights: [
-      "Crafted bespoke digital products with rich micro-interactions and dark neon themes",
-      "Pioneered vibe-coding workflows integrating modern AI tooling and rapid iteration",
-      "Engineered responsive, highly accessible UIs with seamless audio-visual polish"
+      "Crafted digital products with useful motion and distinct visual direction",
+      "Worked through rapid design and development iterations",
+      "Engineered responsive, accessible interfaces with careful finishing details"
     ],
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Gemini AI"]
   },
@@ -231,23 +231,23 @@ export const journeyMilestones: JourneyMilestone[] = [
 export const projectsData: Project[] = [
   {
     id: 1,
-    title: "Portfolio v4 (Obsidian Cybernetic)",
-    des: "Elite next-generation cybernetic developer portfolio engineered with Next.js 16 Turbopack, interactive CLI sandbox, 3D card tilt physics, and Gemini AI.",
-    longDes: "The culmination of multi-year design evolution: featuring high-density dot grid matrices, Web Audio synthesizer clicks, tabbed terminal emulator, and Gemini 2.5 Flash chatbot integration.",
+    title: "Portfolio v4",
+    des: "A personal portfolio for presenting work, process, and experiments with a responsive Next.js interface.",
+    longDes: "An evolving personal site focused on clear project storytelling, polished interactions, and an approachable browsing experience.",
     img: "/portfolio4.png",
     iconLists: ["/next.svg", "/tail.svg", "/ts.svg", "/fm.svg"],
     link: "https://stayrahul.vercel.app",
     sourceCode: "https://github.com/stayrahul/portfolio-v4",
     category: "Flagship",
     status: "Active / In Development",
-    tags: ["Flagship", "Next.js 16", "AI Assistant", "Web Audio"],
+    tags: ["Personal", "Next.js", "TypeScript", "Tailwind CSS"],
     features: [
-      "Tabbed interactive CLI terminal with real-time execution",
-      "Google Gemini AI live chat assistant with streaming reasoning",
-      "3D dynamic card tilt physics with specular glints",
-      "Comprehensive SEO & LLMs knowledge graph indexing"
+      "Responsive layout with clean typographic hierarchy",
+      "Comprehensive project showcase with live demos and repository links",
+      "Accessible keyboard navigation and high-contrast dark theme",
+      "Academic and career milestones timeline"
     ],
-    metrics: "100/100 Core Web Vitals & Sub-400ms Turbopack reloads",
+    metrics: "Optimized for fast static delivery and 100% lighthouse performance",
     year: "2026"
   },
   {
@@ -476,16 +476,16 @@ export const projectsData: Project[] = [
   },
   {
     id: 13,
-    title: "Code-Create-Inspire (Sushant's Portfolio)",
-    des: "A modern, creative portfolio built for Sushant Kushwaha, featuring smooth animations and a sleek digital experience.",
-    longDes: "A customized personal brand portfolio developed with high visual fidelity, featuring interactive cards, animated skill badges, and contact routing.",
+    title: "Code-Create-Inspire (Sushant Kushwaha)",
+    des: "A modern developer platform and portfolio built for collaborator Sushant Kushwaha, featuring responsive interfaces and performance-focused architecture.",
+    longDes: "A customized personal brand portfolio developed in collaboration with Sushant Kushwaha, featuring interactive project previews, clean typography, and seamless contact routing.",
     img: "/portfolio3.png",
     iconLists: ["/next.svg", "/tail.svg", "/ts.svg", "/git.svg"],
     link: "https://www.sushantkushwaha.com.np/",
     sourceCode: "https://github.com/stayrahul/stayrahul1",
     category: "Portfolio",
     status: "Live",
-    tags: ["Portfolio", "Client", "Design"],
+    tags: ["Sushant Kushwaha", "Collaboration", "Portfolio", "Next.js"],
     features: [
       "Full responsive grid system across mobile and desktop",
       "Interactive project previews with external links",
@@ -542,29 +542,29 @@ export const testimonialsData: Testimonial[] = [
     name: "Rabindra Kushwaha",
     role: "Founder & Managing Director",
     company: "Rabindra Store",
-    quote: "Rahul transformed our wholesale business with a sleek digital presence. His attention to design detail, swift delivery, and responsive UI exceeded every expectation."
+    quote: "Rahul developed our wholesale business platform with great attention to detail. The site is fast, easy to navigate, and delivered ahead of schedule."
   },
   {
     id: 2,
     name: "Sushant Kushwaha",
-    role: "Creative Partner",
+    role: "Collaborator & Developer",
     company: "Code-Create-Inspire",
-    quote: "Working with Rahul was a breeze. He understands modern design trends intuitively and writes clean, maintainable code. The animations and glassmorphism look breathtaking!"
+    quote: "Working with Rahul was straightforward and productive. He writes clean, structured code and has an exceptional eye for design and usability."
   },
   {
     id: 3,
     name: "Lead Coordinator",
     role: "Event Director",
     company: "Octave Esports",
-    quote: "Our tournament landing page handled heavy registration traffic smoothly. Rahul's knack for dark cyber neon themes matched our esports branding flawlessly."
+    quote: "Our tournament platform handled high registration volumes smoothly. The layout was responsive and clearly communicated all event brackets and schedules."
   }
 ];
 
 export const navItems = [
   { name: "Projects", link: "/projects" },
-  { name: "Journey", link: "/journey" },
+  { name: "Education", link: "/journey" },
   { name: "Skills", link: "/#skills" },
-  { name: "Impact", link: "/#stats" }
+  { name: "Contact", link: "/contact" }
 ];
 
 export const quickChatPrompts = [
@@ -579,7 +579,7 @@ export const quickChatPrompts = [
 export const faqsData = [
   {
     question: "Who is stayrahul?",
-    answer: "stayrahul is Rahul Kushwaha — an innovative full-stack developer, creative coder, and vibe coder based in Nepal. He specializes in React 19, Next.js 16, TypeScript, modern UI/UX design, and generative AI architectures."
+    answer: "stayrahul is Rahul Kushwaha — a full-stack developer and creative technologist based in Nepal. He works with React, Next.js, TypeScript, and thoughtful interface design."
   },
   {
     question: "What is Rahul's education background?",

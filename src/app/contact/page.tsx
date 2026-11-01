@@ -3,64 +3,62 @@ import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/ui/Footer";
 import { Navbar } from "@/components/ui/Navbar";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
-import { AIAssistant } from "@/components/ui/AIAssistant";
 import Link from "next/link";
-import { ArrowLeft, Sparkles } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Contact & Collaboration Hub",
+  title: "Contact & Collaboration | Rahul Kushwaha (@stayrahul)",
   description:
-    "Direct contact channels for stayrahul (Rahul Kushwaha). Send messages directly to Gmail, chat on WhatsApp, or hire for full-stack web development.",
+    "Direct communication channels for Rahul Kushwaha (@stayrahul). Inquire about web projects, software development roles, or collaborative initiatives with Rahul and partner Sushant Kushwaha.",
+  alternates: {
+    canonical: "https://www.rahul.rest/contact",
+  },
   keywords: [
-    "Contact stayrahul",
+    "Contact Rahul Kushwaha",
     "Hire Rahul Kushwaha",
     "stayrahul email",
     "stayrahul whatsapp",
+    "Rahul Kushwaha contact number",
+    "Sushant Kushwaha contact",
     "Full-stack developer Nepal contact",
-    "hire Next.js developer"
+    "hire Next.js developer Nepal"
   ],
 };
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-[#050a14] w-full overflow-x-hidden text-white relative selection:bg-sky-400/30 selection:text-white pt-24">
+    <main className="min-h-screen bg-[#09090b] text-zinc-100 selection:bg-zinc-800 selection:text-white pt-14">
       <ScrollProgress />
       <Navbar />
 
-      {/* Header Breadcrumb */}
-      <section className="relative pt-12 pb-2 px-4 sm:px-6 max-w-5xl mx-auto">
-        <div className="flex items-center gap-2 mb-6">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono text-white/60 hover:text-white bg-white/[0.03] border border-white/[0.08] hover:border-sky-400/30 transition-all cursor-pointer group"
-          >
-            <ArrowLeft size={13} className="group-hover:-translate-x-0.5 transition-transform" />
-            <span>Back to Home</span>
-          </Link>
-          <span className="text-white/20 text-xs font-mono">/</span>
-          <span className="text-sky-300 text-xs font-mono">Contact &amp; Collaboration</span>
-        </div>
-
-        {/* Intro */}
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-mono mb-4">
-            <Sparkles size={12} />
-            <span>Open for Freelance &amp; Roles</span>
+      {/* Header */}
+      <section className="pt-16 pb-8 border-b border-white/[0.06]">
+        <div className="max-w-4xl mx-auto px-5 sm:px-8">
+          <div className="flex items-center gap-2 mb-6">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white transition-colors"
+            >
+              <ArrowLeft size={13} />
+              <span>Back to overview</span>
+            </Link>
           </div>
-          <h1 className="text-4xl sm:text-6xl font-black tracking-tighter text-white font-display">
-            Direct Transmission<span className="text-sky-400">.</span>
-          </h1>
-          <p className="mt-4 text-sm sm:text-base text-white/60 leading-relaxed font-light">
-            Every submission through this form dispatches instantly to my primary Gmail. Feel free to send inquiries, project scopes, or casual tech greetings.
-          </p>
+
+          <div className="space-y-2">
+            <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white font-display">
+              Get in Touch
+            </h1>
+            <p className="text-xs sm:text-sm text-zinc-400 font-light max-w-xl">
+              Have an idea, project, or role to discuss? Send a direct note below or reach out via email or WhatsApp.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* Contact Suite */}
-      <Contact />
+      {/* Contact Form */}
+      <Contact isSimpleCTA={false} />
 
       <Footer />
-      <AIAssistant />
     </main>
   );
 }
