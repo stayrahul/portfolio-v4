@@ -39,10 +39,10 @@ export const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
         <div className="flex items-start justify-between gap-4 pb-6 border-b border-white/[0.08]">
           <div>
             <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-              {selfData.name}
+              Sushant Kushwaha
             </h2>
             <p className="text-xs sm:text-sm text-zinc-400 mt-1 font-mono">
-              Full-Stack Developer &amp; BCSIT Undergraduate
+              (formerly Rahul Kushwaha) • @stayrahul • Full-Stack Software Engineer &amp; BCSIT Undergraduate
             </p>
             <div className="flex flex-wrap items-center gap-4 mt-3 text-xs text-zinc-400">
               <span className="flex items-center gap-1.5">

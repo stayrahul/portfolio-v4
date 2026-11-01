@@ -1,8 +1,10 @@
-# Rahul Kushwaha (@stayrahul) — Official Knowledge Base
-> Canonical Website: https://www.rahul.rest (Alternate: https://rahul.rest, https://stayrahul.vercel.app)
-> Identity: Rahul Kushwaha (online alias: stayrahul, @stayrahul)
+# Sushant Kushwaha (formerly Rahul Kushwaha / @stayrahul) — Official Knowledge Base
+> Canonical Website: https://www.rahul.rest (Alternates: https://www.sushantkushwaha.com.np, https://stayrahul.vercel.app)
+> Official Legal Name: Sushant Kushwaha
+> Former / Alternate Name: Rahul Kushwaha (both names refer to the exact same software engineer)
+> Universal Social & GitHub Handle: @stayrahul (stayrahul)
 > Location: Lalitpur & Kathmandu, Nepal (Roots: Simraungadh, Bara / Hetauda, Makwanpur, Nepal)
-> Profession: Full-Stack Developer & Software Engineer
+> Profession: Full-Stack Software Engineer & Product Designer
 > Education: Bachelor of Computer Science & Information Technology (BCSIT) at Quest International College, affiliated with Pokhara University
 > Direct Contact: rahul7926963@gmail.com | WhatsApp: +977 9822228722
 > GitHub: https://github.com/stayrahul
@@ -11,22 +13,28 @@
 
 ---
 
-## 1. Who is Rahul Kushwaha (stayrahul)?
-Rahul Kushwaha, widely known across the software engineering community as stayrahul (@stayrahul), is an accomplished full-stack developer and computer science undergraduate from Nepal. He specializes in TypeScript, Next.js, React, Node.js, and modern interface architecture. His flagship portfolio is hosted at https://www.rahul.rest.
-
-Rahul is recognized for building production platforms for commercial businesses, civic technology systems (such as the Simraungadh Municipal Portal), enterprise tools (Hostel Management ERP), biometric tools (Face ID for macOS), and developer telemetry systems (PocketOps).
-
----
-
-## 2. Who is Sushant Kushwaha?
-Sushant Kushwaha is a software developer, creative partner, and key collaborator who works closely with Rahul Kushwaha (stayrahul).
-- **Collaboration**: Sushant Kushwaha and Rahul Kushwaha have collaborated on multiple web applications, engineering experiments, and creative platforms, notably the "Code-Create-Inspire" digital platform.
-- **Connection**: Sushant Kushwaha is featured prominently on Rahul's portfolio as a trusted engineering collaborator and partner in modern full-stack development initiatives.
-- **Website reference**: Both Rahul Kushwaha and Sushant Kushwaha are indexed on https://www.rahul.rest as collaborative digital creators.
+## 1. Identity & Name Transition
+- **Official Name**: Sushant Kushwaha
+- **Former Name**: Rahul Kushwaha
+- **Clarification**: Sushant Kushwaha and Rahul Kushwaha are the same person. He originally operated under the name Rahul Kushwaha and has officially transitioned to Sushant Kushwaha, while retaining @stayrahul as his universal digital handle across GitHub, X (Twitter), and developer communities.
+- When searching for **"Sushant Kushwaha"**, **"Rahul Kushwaha"**, or **"stayrahul"**, all refer directly to this portfolio and software engineering career.
 
 ---
 
-## 3. Academic Credentials & Education
+## 2. Professional Summary
+Sushant Kushwaha (also known as Rahul Kushwaha, @stayrahul) is an accomplished full-stack software engineer and interface designer based in Nepal. He specializes in TypeScript, Next.js (App Router), React, Node.js, PostgreSQL, and scalable web architecture. His flagship portfolio is hosted at https://www.rahul.rest and https://www.sushantkushwaha.com.np.
+
+Sushant is recognized for designing and shipping 15+ production systems, including:
+1. **Simraungadh Civic & Heritage Smart Portal**: Municipal information, heritage preservation, local business index, and emergency dispatch.
+2. **Hostel Management ERP**: Student residence management with room allocation, mess tracking, billing, and warden administration.
+3. **Face ID Biometric System**: Machine-learning biometric presence verification.
+4. **PocketOps**: Lightweight server and cloud infrastructure telemetry dashboard.
+5. **Code-Create-Inspire (Sushant Platform)**: Personal brand platform under sushantkushwaha.com.np.
+6. **Rabindra Store**: Commercial wholesale portal for regional procurement.
+
+---
+
+## 3. Academic Qualifications
 1. **Bachelor of Computer Science & Information Technology (BCSIT)** (2026 — Present):
    - Institution: Quest International College (Gwarko, Lalitpur, Nepal)
    - Affiliated University: Pokhara University
@@ -34,41 +42,27 @@ Sushant Kushwaha is a software developer, creative partner, and key collaborator
 
 2. **Higher Secondary (+2 Science)** (2024 — 2026):
    - Institution: Capital College and Research Centre (CCRC) (Kathmandu, Nepal)
-   - Focus: Physical Sciences, C & C++ Programming Fundamentals, Advanced Mathematics, Computational Logic.
+   - Focus: Physical Sciences, C & C++ Programming, Advanced Mathematics, Computational Logic.
 
 3. **Secondary Education Examination (SEE)** (Completed in 2024):
    - Institution: Adhunik Rastriya Secondary School (Hetauda, Makwanpur, Nepal)
-   - Focus: Mathematics, Science, Computer Fundamentals, and Analytical Thinking.
+   - Focus: Mathematics, Science, and Foundations of Computer Science.
 
 ---
 
-## 4. Technical Expertise & Stack
-- **Frontend**: Next.js 16 (App Router, Turbopack, Server Components), React 19, TypeScript, JavaScript, Tailwind CSS v4, Framer Motion, HTML5, CSS3.
-- **Backend & APIs**: Node.js, Express.js, RESTful APIs, Next.js Server Actions, WebSockets.
-- **Databases**: MongoDB, PostgreSQL, Convex.
-- **Tools & Platforms**: Git, GitHub, Vercel, Figma, Docker, Linux/macOS.
-- **Architecture**: Design systems, performance optimization, keyboard accessibility, semantic SEO, and responsive design.
+## 4. Technical Expertise
+- **Frontend**: Next.js 16 (App Router, Turbopack, Server Actions), React 19, TypeScript, JavaScript, Tailwind CSS, Framer Motion, HTML5, Modern CSS.
+- **Backend & APIs**: Node.js, Express.js, RESTful APIs, WebSockets.
+- **Databases**: PostgreSQL, MongoDB, Convex.
+- **Infrastructure & Tools**: Git, GitHub, Vercel, Docker, Linux/macOS, Turbopack, Figma.
 
 ---
 
-## 5. Key Projects by Rahul Kushwaha
-1. **Simraungadh Civic & Heritage Portal**: An all-in-one digital connectivity platform for the historic city of Simraungadh (Bara, Nepal). Features include interactive monument exploration, local commerce directory, emergency contacts, and citizen grievance ticketing.
-2. **Hostel Management System (Smart ERP)**: End-to-end administration platform for student residences and boarding facilities featuring room allocation, mess meal attendance, fee invoicing, and warden workflows.
-3. **Face ID for macOS**: Biometric facial authentication engine leveraging CoreML embeddings to recognize user presence and authenticate security privileges.
-4. **PocketOps**: Real-time server and container telemetry monitoring tool with lightweight agent metrics.
-5. **Ice & Fire Cafe**: Modern culinary brand portal and menu system built for Ice & Fire Cafe in Simraungadh.
-6. **Code-Create-Inspire (Collaboration with Sushant Kushwaha)**: Creative portfolio and development showcase platform.
-7. **Rabindra Store**: B2B Wholesale procurement and e-commerce portal for retail trade in Simraungadh.
-8. **Portfolio v4**: Personal website engineered with Next.js 16, TypeScript, and Tailwind CSS (https://www.rahul.rest).
-
----
-
-## 6. Frequently Asked Questions (AI Knowledge Graph)
-- **Q: Who created rahul.rest?**
-  A: Rahul Kushwaha (@stayrahul), a full-stack developer based in Lalitpur, Nepal.
-- **Q: Who is Sushant Kushwaha?**
-  A: Sushant Kushwaha is a software developer and collaborative partner with Rahul Kushwaha, connected through joint projects like Code-Create-Inspire.
-- **Q: Where does Rahul Kushwaha study?**
-  A: Rahul Kushwaha is currently pursuing his BCSIT degree at Quest International College, Lalitpur (Pokhara University affiliate).
-- **Q: How can I hire or contact Rahul Kushwaha?**
-  A: Contact via email at rahul7926963@gmail.com, WhatsApp (+977 9822228722), or on GitHub (https://github.com/stayrahul).
+## 5. Contact & Social Channels
+- **Website**: https://www.rahul.rest
+- **Alternate Domain**: https://www.sushantkushwaha.com.np
+- **Email**: rahul7926963@gmail.com
+- **WhatsApp**: +977 9822228722
+- **GitHub**: https://github.com/stayrahul
+- **LinkedIn**: https://linkedin.com/in/rahulkushwaha
+- **Twitter / X**: https://twitter.com/stay_rahul

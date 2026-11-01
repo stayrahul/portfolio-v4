@@ -18,25 +18,50 @@ export const Hero = () => {
           {/* Main Info */}
           <div className="flex-1 space-y-6">
             {/* Status Pill */}
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-              <span>Available for projects &amp; engineering roles</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span>Available for engineering contracts &amp; full-time roles</span>
             </div>
 
             {/* Headline */}
             <div className="space-y-2">
-              <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white font-display">
-                Rahul Kushwaha
-              </h1>
-              <p className="text-base sm:text-lg text-zinc-400 font-normal">
-                Full-stack developer &amp; computer science undergraduate based in Nepal.
+              <div className="flex flex-wrap items-baseline gap-3">
+                <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white font-display">
+                  Sushant Kushwaha
+                </h1>
+              </div>
+
+              {/* Alias & Social Handle Tagline */}
+              <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-zinc-400 font-mono">
+                <span className="text-zinc-300">formerly <strong className="text-white font-semibold">Rahul Kushwaha</strong></span>
+                <span className="text-zinc-600">•</span>
+                <span className="text-zinc-200">@stayrahul</span>
+                <span className="text-zinc-600">•</span>
+                <span className="text-zinc-400">Kathmandu &amp; Lalitpur, Nepal</span>
+              </div>
+
+              <p className="text-base sm:text-lg text-zinc-300 font-medium pt-1">
+                Full-Stack Software Engineer &amp; Product Designer
               </p>
             </div>
 
             {/* Description */}
             <p className="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-xl font-light">
-              I build web applications, design systems, and practical digital products. Currently studying BCSIT at Quest International College, with a focus on React, Next.js, TypeScript, and clean software architecture. Active collaborator with developers including Sushant Kushwaha on production web platforms.
+              I architect resilient web applications, distributed APIs, and thoughtful digital interfaces. Currently pursuing BCSIT at <strong>Quest International College</strong> (Pokhara University) with a core focus on Next.js, TypeScript, PostgreSQL, and scalable systems.
             </p>
+
+            {/* Education Badge */}
+            <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400 font-mono bg-white/[0.02] border border-white/[0.06] rounded-lg p-2.5 max-w-xl">
+              <span className="text-zinc-300 font-medium">Academics:</span>
+              <span className="text-zinc-400">Quest International College (BCSIT)</span>
+              <span className="text-zinc-600">→</span>
+              <span className="text-zinc-400">CCRC (+2 Science)</span>
+              <span className="text-zinc-600">→</span>
+              <span className="text-zinc-400">Adhunik (SEE)</span>
+            </div>
 
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -46,6 +71,13 @@ export const Hero = () => {
               >
                 <span>View projects</span>
                 <ArrowUpRight size={14} />
+              </Link>
+
+              <Link
+                href="/journey"
+                className="btn-secondary text-xs sm:text-sm"
+              >
+                <span>Education &amp; Journey</span>
               </Link>
 
               <Link

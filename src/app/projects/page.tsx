@@ -8,16 +8,18 @@ import { ArrowLeft, FolderGit2 } from "lucide-react";
 import { projectsData } from "@/data/portfolioData";
 
 export const metadata: Metadata = {
-  title: "Projects & Engineering Archive | Rahul Kushwaha (@stayrahul)",
+  title: "Projects & Engineering Archive | Sushant Kushwaha (Rahul Kushwaha / @stayrahul)",
   description:
-    "Explore commercial platforms, civic systems, developer tools, and collaborations with Sushant Kushwaha built by Rahul Kushwaha (@stayrahul).",
+    "Explore 15+ commercial platforms, civic systems, developer tools, and portfolio architectures built by Sushant Kushwaha (formerly Rahul Kushwaha, @stayrahul).",
   alternates: {
     canonical: "https://www.rahul.rest/projects",
   },
   keywords: [
+    "Sushant Kushwaha projects",
     "Rahul Kushwaha projects",
     "stayrahul projects",
-    "Sushant Kushwaha projects",
+    "Sushant Kushwaha developer",
+    "Rahul Kushwaha developer",
     "Code-Create-Inspire Sushant",
     "Simraungadh App",
     "Hostel Management App",

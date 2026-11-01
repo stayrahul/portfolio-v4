@@ -3,7 +3,6 @@ import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { Journey } from "@/components/sections/Journey";
 import { Testimonials } from "@/components/sections/Testimonials";
-import { FAQ } from "@/components/sections/FAQ";
 import { Contact } from "@/components/sections/Contact";
 import { Navbar } from "@/components/ui/Navbar";
 import { Footer } from "@/components/ui/Footer";
@@ -19,7 +18,6 @@ export default function Home() {
       <Skills />
       <Journey isSpotlight={true} />
       <Testimonials />
-      <FAQ />
       <Contact isSimpleCTA={true} />
       <Footer />
     </main>

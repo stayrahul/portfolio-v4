@@ -56,17 +56,20 @@ export interface Testimonial {
 }
 
 export const selfData = {
-  name: "Rahul Kushwaha",
+  name: "Sushant Kushwaha",
+  officialName: "Sushant Kushwaha",
+  previousName: "Rahul Kushwaha",
+  combinedName: "Sushant Kushwaha (Rahul Kushwaha)",
   handle: "stayrahul",
   alias: "stayrahul",
-  fullName: "Rahul Kushwaha (stayrahul)",
+  fullName: "Sushant Kushwaha (Rahul Kushwaha / stayrahul)",
   roles: [
-    "Full-Stack Developer",
-    "Creative Technologist",
-    "UI/UX Designer",
-    "BCSIT Student"
+    "Full-Stack Software Engineer",
+    "Interface Designer",
+    "Systems Builder",
+    "BCSIT Undergraduate"
   ],
-  bio: "Rahul Kushwaha (@stayrahul) is a full-stack developer based in Nepal, currently pursuing BCSIT at Quest International College, Lalitpur. He builds thoughtful web products with a strong eye for design and usability.",
+  bio: "Sushant Kushwaha (formerly Rahul Kushwaha, online handle @stayrahul) is a full-stack engineer and interface designer based in Nepal, currently pursuing BCSIT at Quest International College, Lalitpur. He crafts thoughtful web systems and high-performance digital products with disciplined engineering and accessible interfaces.",
   email: "rahul7926963@gmail.com",
   phone: "+977 9822228722",
   socials: {
@@ -476,22 +479,22 @@ export const projectsData: Project[] = [
   },
   {
     id: 13,
-    title: "Code-Create-Inspire (Sushant Kushwaha)",
-    des: "A modern developer platform and portfolio built for collaborator Sushant Kushwaha, featuring responsive interfaces and performance-focused architecture.",
-    longDes: "A customized personal brand portfolio developed in collaboration with Sushant Kushwaha, featuring interactive project previews, clean typography, and seamless contact routing.",
+    title: "Code-Create-Inspire (Sushant Platform)",
+    des: "A modern developer platform and engineering portfolio crafted under the official identity Sushant Kushwaha, featuring responsive interfaces and performance-focused architecture.",
+    longDes: "A customized personal brand platform engineered by Sushant Kushwaha, showcasing interactive project previews, clean typography, system design case studies, and fast contact routing.",
     img: "/portfolio3.png",
     iconLists: ["/next.svg", "/tail.svg", "/ts.svg", "/git.svg"],
     link: "https://www.sushantkushwaha.com.np/",
     sourceCode: "https://github.com/stayrahul/stayrahul1",
     category: "Portfolio",
     status: "Live",
-    tags: ["Sushant Kushwaha", "Collaboration", "Portfolio", "Next.js"],
+    tags: ["Sushant Kushwaha", "Rahul Kushwaha", "stayrahul", "Personal Brand", "Portfolio", "Next.js"],
     features: [
       "Full responsive grid system across mobile and desktop",
       "Interactive project previews with external links",
-      "Polished contact integration"
+      "Polished contact integration and performance optimization"
     ],
-    metrics: "Delivered on schedule with 100% client satisfaction",
+    metrics: "Official personal portfolio hub under sushantkushwaha.com.np",
     year: "2024"
   },
   {
@@ -542,21 +545,21 @@ export const testimonialsData: Testimonial[] = [
     name: "Rabindra Kushwaha",
     role: "Founder & Managing Director",
     company: "Rabindra Store",
-    quote: "Rahul developed our wholesale business platform with great attention to detail. The site is fast, easy to navigate, and delivered ahead of schedule."
+    quote: "Sushant engineered our wholesale business portal with meticulous attention to detail. The site is exceptionally fast, intuitive for our commercial buyers, and was delivered ahead of schedule."
   },
   {
     id: 2,
-    name: "Sushant Kushwaha",
-    role: "Collaborator & Developer",
-    company: "Code-Create-Inspire",
-    quote: "Working with Rahul was straightforward and productive. He writes clean, structured code and has an exceptional eye for design and usability."
+    name: "Ayush Shrestha",
+    role: "Peer Full-Stack Developer",
+    company: "Quest International College",
+    quote: "Collaborating with Sushant on technical projects is always seamless. His discipline with Next.js, component architecture, and clean TypeScript code sets a high standard for our peer team."
   },
   {
     id: 3,
     name: "Lead Coordinator",
     role: "Event Director",
     company: "Octave Esports",
-    quote: "Our tournament platform handled high registration volumes smoothly. The layout was responsive and clearly communicated all event brackets and schedules."
+    quote: "Our tournament platform handled high registration volumes smoothly. The layout was responsive, resilient under peak traffic, and clearly communicated all event brackets and schedules."
   }
 ];
 
@@ -578,27 +581,23 @@ export const quickChatPrompts = [
 
 export const faqsData = [
   {
-    question: "Who is stayrahul?",
-    answer: "stayrahul is Rahul Kushwaha — a full-stack developer and creative technologist based in Nepal. He works with React, Next.js, TypeScript, and thoughtful interface design."
+    question: "Who is Sushant Kushwaha / Rahul Kushwaha / stayrahul?",
+    answer: "Sushant Kushwaha (officially Sushant Kushwaha, formerly Rahul Kushwaha, known across developer communities as @stayrahul) is a full-stack software engineer and BCSIT undergraduate at Quest International College, Nepal. He engineers scalable web applications, robust backend systems, and high-craft interfaces."
   },
   {
-    question: "What is Rahul's education background?",
+    question: "What is Sushant's education background?",
     answer: "1. BCSIT (Bachelor of Computer Science & Information Technology, 2026 — Present) from Quest International College, Gwarko, Lalitpur (https://quest.edu.np/).\n2. Class 11 & 12 — Science (2024 — 2026) from Capital College and Research Centre (CCRC), Kathmandu (https://ccrc.edu.np/).\n3. Class 9 to Class 10 / SEE (Completed in 2024) from Adhunik Rastriya Secondary School, Hetauda (https://schooladhunik.edu.np/)."
   },
   {
-    question: "What projects has stayrahul built?",
-    answer: "Rahul has engineered 15+ complete projects including active builds: Simraungadh App (Civic & Heritage Smart Portal), Hostel Management App (Smart ERP), Face ID for Mac (Biometric Security Suite), PocketOps (Cloud Telemetry Monitor), Portfolio v4 (Flagship 2026), Ice & Fire Cafe (Simraungadh), ChatBot AI, Octave Esports Event, Portfolio 3.0, Rabindra Store, HD Movie Hub, Strategic Portfolio for Rabindra, Code-Create-Inspire for Sushant, Portfolio 2.0, and Portfolio 1.0 (The Genesis). Check the /projects page or click 'View All Projects' for all details!"
-  },
-  {
-    question: "Why do you code / What is Vibe Coding?",
-    answer: "Rahul codes for the sheer joy, flow state, and creative freedom of transforming ideas into reality. Vibe coding is about blending engineering excellence with high aesthetics and modern AI acceleration."
+    question: "What projects has Sushant / stayrahul built?",
+    answer: "Sushant has engineered 15+ complete projects including active builds: Simraungadh App (Civic & Heritage Smart Portal), Hostel Management App (Smart ERP), Face ID for Mac (Biometric Security Suite), PocketOps (Cloud Telemetry Monitor), Portfolio v4 (Flagship 2026), Ice & Fire Cafe (Simraungadh), ChatBot AI, Octave Esports Event, Portfolio 3.0, Rabindra Store, HD Movie Hub, Strategic Portfolio for Rabindra, Code-Create-Inspire (Sushant Platform), Portfolio 2.0, and Portfolio 1.0 (The Genesis). Check the /projects page for all details!"
   },
   {
     question: "What is your tech stack?",
-    answer: "Core stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, Framer Motion, Node.js, Express, MongoDB, Google Gemini AI, and Web Audio APIs."
+    answer: "Core stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, Framer Motion, Node.js, Express, PostgreSQL, MongoDB, and REST APIs."
   },
   {
     question: "Where are you located and how can I contact you?",
-    answer: "Based in Gwarko, Lalitpur & Kathmandu, Nepal (origin: Simraungadh & Hetauda). You can reach Rahul directly via email at rahul7926963@gmail.com, WhatsApp (+977 9822228722), or via the /contact page form."
+    answer: "Based in Gwarko, Lalitpur & Kathmandu, Nepal (origin: Simraungadh & Hetauda). You can reach Sushant directly via email at rahul7926963@gmail.com, WhatsApp (+977 9822228722), or via the /contact page form."
   }
 ];

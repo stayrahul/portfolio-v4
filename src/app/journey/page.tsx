@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Journey } from "@/components/sections/Journey";
-import { FAQ } from "@/components/sections/FAQ";
 import { Footer } from "@/components/ui/Footer";
 import { Navbar } from "@/components/ui/Navbar";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
@@ -8,17 +7,18 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Education & Background | Rahul Kushwaha (@stayrahul)",
+  title: "Education & Background | Sushant Kushwaha (Rahul Kushwaha / @stayrahul)",
   description:
-    "Complete academic credentials of Rahul Kushwaha (@stayrahul): BCSIT at Quest International College, +2 Science at CCRC Kathmandu, and collaborations with Sushant Kushwaha.",
+    "Complete academic credentials of Sushant Kushwaha (formerly Rahul Kushwaha, @stayrahul): BCSIT at Quest International College, +2 Science at CCRC Kathmandu, and SEE at Adhunik Hetauda.",
   alternates: {
     canonical: "https://www.rahul.rest/journey",
   },
   keywords: [
+    "Sushant Kushwaha education",
     "Rahul Kushwaha education",
     "stayrahul education",
+    "Sushant Kushwaha background",
     "Rahul Kushwaha background",
-    "Sushant Kushwaha collaborator",
     "Quest International College BCSIT",
     "Quest College Gwarko Lalitpur",
     "CCRC Kathmandu",
@@ -52,7 +52,7 @@ export default function JourneyPage() {
               Education &amp; Experience
             </h1>
             <p className="text-xs sm:text-sm text-zinc-400 font-light max-w-xl">
-              Academic credentials from Hetauda and Kathmandu to BCSIT in Lalitpur, alongside client software projects.
+              Academic credentials from Hetauda and Kathmandu to BCSIT at Quest International College, Lalitpur, alongside software engineering milestones.
             </p>
           </div>
         </div>
@@ -60,9 +60,6 @@ export default function JourneyPage() {
 
       {/* Journey Full View */}
       <Journey isSpotlight={false} />
-
-      {/* Knowledge Base FAQs */}
-      <FAQ />
 
       <Footer />
     </main>

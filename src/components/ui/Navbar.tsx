@@ -18,14 +18,19 @@ export const Navbar = () => {
           {/* Logo / Name */}
           <Link
             href="/"
-            className="flex items-baseline gap-2 group"
+            className="flex items-center gap-2.5 group"
           >
-            <span className="text-sm font-semibold text-zinc-100 group-hover:text-white transition-colors tracking-tight">
-              {selfData.name}
-            </span>
-            <span className="text-xs text-zinc-500 font-mono hidden sm:inline">
-              / stayrahul
-            </span>
+            <div className="h-6 w-6 rounded-md bg-white/[0.06] border border-white/10 flex items-center justify-center text-[11px] font-mono font-bold text-zinc-200 group-hover:border-white/30 group-hover:text-white transition-all">
+              SK
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-sm font-semibold text-zinc-100 group-hover:text-white transition-colors tracking-tight">
+                Sushant Kushwaha
+              </span>
+              <span className="text-[11px] text-zinc-500 font-mono hidden sm:inline">
+                (Rahul) • @stayrahul
+              </span>
+            </div>
           </Link>
 
           {/* Desktop Navigation */}

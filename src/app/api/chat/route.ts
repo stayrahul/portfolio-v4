@@ -44,19 +44,21 @@ export async function POST(req: Request) {
 
     let reply = "";
 
-    // 1. Who is stayrahul / Rahul Kushwaha
+    // 1. Who is Sushant Kushwaha / Rahul Kushwaha / stayrahul
     if (
       query.includes("who is") ||
       query.includes("stayrahul") ||
-      query.includes("about rahul") ||
+      query.includes("sushant") ||
+      query.includes("rahul") ||
+      query.includes("about") ||
       query.includes("introduce") ||
       query.includes("bio")
     ) {
-      reply = `**Rahul Kushwaha** (widely known across GitHub & Twitter as **@${selfData.handle}**) is an innovative full-stack developer, UI/UX craftsman, and creative vibe coder based in Nepal.
+      reply = `**Sushant Kushwaha** (formerly **Rahul Kushwaha**, known online as **@${selfData.handle}**) is a full-stack software engineer and product designer based in Nepal.
 
-• **Current Academic Track**: Pursuing BCSIT at [Quest International College](https://quest.edu.np/) (Gwarko, Lalitpur).
-• **Core Focus**: High-velocity web engineering, Next.js 16 architectures, reactive UI animations, and AI agent integration.
-• **Shipped Works**: 11+ production web apps, commercial systems, and design portfolios.
+• **Current Academic Track**: Pursuing BCSIT at [Quest International College](https://quest.edu.np/) (Gwarko, Lalitpur, affiliated with Pokhara University).
+• **Core Focus**: High-performance web architecture, Next.js 16, TypeScript, distributed backends, and clean UI engineering.
+• **Shipped Works**: 15+ production applications, commercial platforms, and design systems.
 • **Coordinates**: Gwarko, Lalitpur & Kathmandu, Nepal (Origin: Simraungadh, Bara / Hetauda).`;
     }
 
@@ -173,11 +175,11 @@ export async function POST(req: Request) {
 
     // 10. Specific Project: Portfolio v4 / Generations
     else if (query.includes("v4") || query.includes("portfolio 3") || query.includes("version")) {
-      reply = `Rahul has iteratively created 4 major generations of his portfolio:
-• **Portfolio v4 (Obsidian Cybernetic — Current)**: Next.js 16 Turbopack, 3D physics tilt cards, 2-in-a-row mobile cards, floatable Gemini AI assistant, and clean dedicated pages (/projects, /journey, /contact).
-• **Portfolio 3.0**: Interactive developer hub with tabbed terminal and sound effects.
-• **Portfolio 2.0**: Glassmorphic UI with vibrant ambient lighting.
-• **Portfolio 1.0**: The genesis of Rahul's creative coding journey.`;
+      reply = `Sushant has iteratively created 4 major generations of his portfolio:
+• **Portfolio v4 (Flagship — Current)**: Engineered with Next.js 16 Turbopack, TypeScript, Tailwind CSS, minimalist aesthetics, and full SEO & GEO indexing for Sushant Kushwaha, Rahul Kushwaha, and @stayrahul.
+• **Portfolio 3.0**: Developer platform under sushantkushwaha.com.np.
+• **Portfolio 2.0**: MERN stack milestone with MongoDB and modern components.
+• **Portfolio 1.0**: The genesis of the coding journey.`;
     }
 
     // 11. All Projects List
@@ -193,11 +195,11 @@ export async function POST(req: Request) {
       const list = projectsData
         .map((p) => `• **${p.title}** (${p.year || "2026"}) [${p.status || "Shipped"}]: ${p.des} — [Demo](${p.link})`)
         .join("\n");
-      reply = `Rahul has engineered **15+ complete projects** across active builds, commercial portals, AI systems, and design portfolios:
+      reply = `Sushant has engineered **15+ complete software systems** across active builds, commercial portals, tools, and design portfolios:
 
 ${list}
 
-You can browse all 15+ interactive project specifications with source code links on the dedicated [/projects](/projects) page or click 'View All Projects' on the home page!`;
+You can browse all 15+ interactive project specifications with source code links on the dedicated [/projects](/projects) page!`;
     }
 
     // 8. Tech Stack & Skills
@@ -209,19 +211,18 @@ You can browse all 15+ interactive project specifications with source code links
       query.includes("framework") ||
       query.includes("tool")
     ) {
-      reply = `Rahul's battle-tested technical arsenal includes:
+      reply = `Sushant's core engineering technical stack includes:
 
-• **Frontend Engineering**: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, HTML5/CSS3.
-• **Animation & Physics**: Framer Motion, 3D Tilt Matrix, Glassmorphism, Web Audio API synthesizers.
-• **Backend & DB**: Node.js, Express.js, MongoDB, RESTful APIs, Next.js Server Actions.
-• **AI & GenAI Integration**: Google Gemini 2.5 Flash, Vercel AI SDK, streamText, multimodal prompts.
-• **Tooling & Workflow**: Git, GitHub, Turbopack, npm/npx, Puppeteer automated testing, Vercel deployment.`;
+• **Frontend Engineering**: Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS, HTML5/CSS3.
+• **Interface & Motion**: Clean typography, CSS transitions, accessible keyboard flows, Framer Motion.
+• **Backend & DB**: Node.js, Express.js, PostgreSQL, MongoDB, RESTful APIs, Next.js Server Actions.
+• **Tooling & Workflow**: Git, GitHub, Turbopack, Linux/macOS, Vercel cloud deployment.`;
     }
 
-    // 9. Vibe Coding
-    else if (query.includes("vibe") || query.includes("why code") || query.includes("philosophy")) {
-      reply = `**Vibe Coding** is Rahul's philosophy of creative engineering:
-It represents building software purely for the joy and flow state of creating. Rather than getting bogged down by rigid dogma, vibe coding embraces high aesthetic sensibility, tactile micro-animations, glassmorphism, and rapid AI acceleration to ship fun, fluid, and memorable web experiences.`;
+    // 9. Engineering Philosophy
+    else if (query.includes("philosophy") || query.includes("why code") || query.includes("principles")) {
+      reply = `**Engineering Philosophy**:
+Sushant focuses on disciplined software craftsmanship: shipping performant, accessible, and resilient systems. Every interface is built with typographic clarity, purposeful responsiveness, and solid architectural fundamentals.`;
     }
 
     // 10. Contact, Email, Phone, Hire
@@ -262,7 +263,7 @@ Rahul is actively available for high-impact freelance projects and creative soft
 
     // 12. Resume & CV
     else if (query.includes("resume") || query.includes("cv")) {
-      reply = `You can review Rahul's interactive resume right here on the site or check his verified career milestones on the [/journey](/journey) page. His work encompasses full-stack development, BCSIT studies at Quest International College, and 11+ deployed client systems.`;
+      reply = `You can review Sushant's resume right here on the site or check his verified academic qualifications and milestones on the [/journey](/journey) page. His background encompasses full-stack development, BCSIT studies at Quest International College, and 15+ deployed production systems.`;
     }
 
     // 13. Friendly Greetings
@@ -273,13 +274,13 @@ Rahul is actively available for high-impact freelance projects and creative soft
       query.startsWith("hi ") ||
       query.startsWith("hello ")
     ) {
-      reply = `Hey there! 👋 I'm **stayrahul's AI Assistant**. 
+      reply = `Hey there! 👋 I'm **stayrahul's Assistant**. 
 
 I can answer anything about:
-• Rahul's academic education (**Quest International College BCSIT**, **CCRC**, **Adhunik Rastriya**)
-• His **11+ shipped projects** (Ice & Fire Cafe, ChatBot AI, Octave Event, Portfolio v4)
-• His **tech stack** (Next.js 16, React 19, TypeScript, Framer Motion)
-• Contact details & freelance availability
+• Sushant's academic education (**Quest International College BCSIT**, **CCRC**, **Adhunik Rastriya**)
+• His **15+ software projects** (Simraungadh, Hostel ERP, Face Attendance, PocketOps, Portfolio v4)
+• His **tech stack** (Next.js 16, React 19, TypeScript, PostgreSQL, Tailwind CSS)
+• Contact details & availability
 
 What would you like to know?`;
     }
@@ -294,11 +295,11 @@ What would you like to know?`;
       if (matchedFaq) {
         reply = matchedFaq.answer;
       } else {
-        reply = `Rahul Kushwaha (**@stayrahul**) is a full-stack developer & vibe coder pursuing BCSIT at **Quest International College** (Gwarko, Lalitpur), with academic roots from **CCRC** (Kathmandu) and **Adhunik Rastriya** (Hetauda).
+        reply = `Sushant Kushwaha (formerly **Rahul Kushwaha**, known online as **@stayrahul**) is a full-stack software engineer pursuing BCSIT at **Quest International College** (Gwarko, Lalitpur), with academic foundations from **CCRC** (Kathmandu) and **Adhunik Rastriya** (Hetauda).
 
-He has shipped 11+ production projects using Next.js 16, React 19, TypeScript, and Framer Motion. 
+He has engineered 15+ production systems using Next.js 16, React 19, TypeScript, and modern architectures. 
 
-Feel free to ask about his **education**, **11+ projects**, **skills**, or how to **contact him at ${selfData.email}**!`;
+Feel free to ask about his **education**, **projects**, **skills**, or how to **contact him at ${selfData.email}**!`;
       }
     }
 

@@ -7,19 +7,21 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Contact & Collaboration | Rahul Kushwaha (@stayrahul)",
+  title: "Contact & Inquiries | Sushant Kushwaha (Rahul Kushwaha / @stayrahul)",
   description:
-    "Direct communication channels for Rahul Kushwaha (@stayrahul). Inquire about web projects, software development roles, or collaborative initiatives with Rahul and partner Sushant Kushwaha.",
+    "Direct communication channels for Sushant Kushwaha (formerly Rahul Kushwaha, @stayrahul). Inquire about web projects, full-stack engineering contracts, or technical consulting.",
   alternates: {
     canonical: "https://www.rahul.rest/contact",
   },
   keywords: [
+    "Contact Sushant Kushwaha",
     "Contact Rahul Kushwaha",
+    "Hire Sushant Kushwaha",
     "Hire Rahul Kushwaha",
     "stayrahul email",
     "stayrahul whatsapp",
+    "Sushant Kushwaha phone",
     "Rahul Kushwaha contact number",
-    "Sushant Kushwaha contact",
     "Full-stack developer Nepal contact",
     "hire Next.js developer Nepal"
   ],
