@@ -44,14 +44,14 @@ export const Skills = () => {
             return (
               <div
                 key={group.title}
-                className="clean-card p-6 flex flex-col justify-between"
+                className="clean-card p-6 flex flex-col justify-between hover:border-white/[0.22] transition-all duration-300"
               >
                 <div>
-                  <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-white/[0.08] flex items-center justify-center text-zinc-300 mb-4">
-                    <Icon size={16} />
+                  <div className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-200 mb-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                    <Icon size={17} />
                   </div>
 
-                  <h3 className="text-sm font-semibold text-zinc-100 mb-1">
+                  <h3 className="text-sm font-semibold text-zinc-100 mb-1.5">
                     {group.title}
                   </h3>
 
@@ -64,7 +64,7 @@ export const Skills = () => {
                   {group.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="px-2.5 py-1 rounded text-[11px] font-mono bg-zinc-900/60 border border-white/[0.06] text-zinc-300"
+                      className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-white/[0.03] border border-white/[0.06] text-zinc-300 hover:text-white hover:bg-white/[0.08] hover:border-white/[0.15] transition-all cursor-default"
                     >
                       {skill}
                     </span>

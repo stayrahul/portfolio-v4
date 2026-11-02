@@ -43,9 +43,12 @@ export const Journey = ({ isSpotlight = false }: JourneyProps) => {
             </h3>
           </div>
 
-          <div className="divide-y divide-white/[0.06] border-y border-white/[0.06]">
+          <div className="space-y-4">
             {educationData.map((edu) => (
-              <div key={edu.id} className="py-6 first:pt-4 last:pb-4">
+              <div 
+                key={edu.id} 
+                className="clean-card p-5 sm:p-6 hover:border-white/[0.2] transition-all duration-300"
+              >
                 <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
                   <div className="flex items-center gap-2">
                     {edu.institutionUrl ? (
@@ -53,13 +56,13 @@ export const Journey = ({ isSpotlight = false }: JourneyProps) => {
                         href={edu.institutionUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-base font-semibold text-zinc-100 hover:text-white transition-colors flex items-center gap-1"
+                        className="text-base sm:text-lg font-semibold text-zinc-100 hover:text-white transition-colors flex items-center gap-1.5"
                       >
                         <span>{edu.institution}</span>
-                        <ArrowUpRight size={13} className="text-zinc-500" />
+                        <ArrowUpRight size={14} className="text-zinc-500" />
                       </a>
                     ) : (
-                      <span className="text-base font-semibold text-zinc-100">
+                      <span className="text-base sm:text-lg font-semibold text-zinc-100">
                         {edu.institution}
                       </span>
                     )}
@@ -69,26 +72,28 @@ export const Journey = ({ isSpotlight = false }: JourneyProps) => {
                   </span>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-zinc-400 mb-3">
-                  <span className="text-zinc-300 font-medium">{edu.degree}</span>
-                  <span>•</span>
+                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-zinc-400 mb-3.5">
+                  <span className="text-zinc-200 font-medium">{edu.degree}</span>
+                  <span className="text-zinc-600">•</span>
                   <span className="flex items-center gap-1">
                     <MapPin size={11} className="text-zinc-500" />
                     {edu.location}
                   </span>
-                  <span>•</span>
-                  <span className="text-emerald-400">{edu.status}</span>
+                  <span className="text-zinc-600">•</span>
+                  <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
+                    {edu.status}
+                  </span>
                 </div>
 
-                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed font-light mb-3">
+                <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-light mb-4">
                   {edu.description}
                 </p>
 
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/[0.06]">
                   {edu.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="px-2 py-0.5 rounded text-[10.5px] font-mono bg-zinc-900 border border-white/[0.06] text-zinc-400"
+                      className="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white/[0.03] border border-white/[0.06] text-zinc-300"
                     >
                       {skill}
                     </span>

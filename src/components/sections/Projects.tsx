@@ -121,31 +121,42 @@ export const Projects = ({ isFeaturedOnly = false }: ProjectsProps) => {
             <div
               key={project.id}
               onClick={() => setSelectedProject(project)}
-              className="clean-card group p-5 flex flex-col justify-between cursor-pointer hover:border-white/[0.18] transition-all"
+              className="clean-card group p-5 flex flex-col justify-between cursor-pointer hover:border-white/[0.22] hover:-translate-y-0.5 transition-all duration-300"
             >
               <div>
-                {/* Project Image Preview */}
-                <div className="relative w-full aspect-[16/10] rounded-lg overflow-hidden bg-zinc-950 border border-white/[0.08] mb-4">
-                  {project.img ? (
-                    <Image
-                      src={project.img}
-                      alt={project.title}
-                      fill
-                      loading="lazy"
-                      className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-zinc-600 font-mono text-xs">
-                      No Preview
+                {/* Modern App Window Bezel */}
+                <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-black/90 border border-white/[0.09] mb-4.5 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.8)]">
+                  {/* Window Title Bar */}
+                  <div className="flex items-center justify-between px-3 py-2 bg-[#121217]/95 border-b border-white/[0.07]">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-red-400/60" />
+                      <span className="w-2 h-2 rounded-full bg-amber-400/60" />
+                      <span className="w-2 h-2 rounded-full bg-emerald-400/60" />
                     </div>
-                  )}
+                    <div className="text-[10px] font-mono text-zinc-500 truncate max-w-[160px]">
+                      {project.link.replace("https://", "").replace("http://", "").replace("www.", "")}
+                    </div>
+                    <span className="text-[9px] font-mono uppercase tracking-wider text-zinc-400 px-1.5 py-0.5 rounded bg-white/[0.05]">
+                      {project.year || "2026"}
+                    </span>
+                  </div>
 
-                  {/* Status Tag */}
-                  {project.status && (
-                    <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-black/80 backdrop-blur-sm border border-white/10 text-[10px] font-mono text-zinc-300">
-                      {project.status}
-                    </div>
-                  )}
+                  {/* Screenshot Image */}
+                  <div className="relative w-full h-[calc(100%-29px)] overflow-hidden">
+                    {project.img ? (
+                      <Image
+                        src={project.img}
+                        alt={project.title}
+                        fill
+                        loading="lazy"
+                        className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-zinc-600 font-mono text-xs">
+                        No Preview Available
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 {/* Project Header */}
@@ -153,9 +164,9 @@ export const Projects = ({ isFeaturedOnly = false }: ProjectsProps) => {
                   <h3 className="text-base font-semibold text-zinc-100 group-hover:text-white transition-colors">
                     {project.title}
                   </h3>
-                  {project.year && (
-                    <span className="text-xs text-zinc-500 font-mono shrink-0">
-                      {project.year}
+                  {project.status && (
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 shrink-0">
+                      {project.status}
                     </span>
                   )}
                 </div>
@@ -172,20 +183,20 @@ export const Projects = ({ isFeaturedOnly = false }: ProjectsProps) => {
                   {project.tags?.slice(0, 3).map((tag) => (
                     <span
                       key={tag}
-                      className="px-2 py-0.5 rounded text-[10px] font-mono bg-zinc-900 border border-white/[0.06] text-zinc-400"
+                      className="px-2 py-0.5 rounded text-[10px] font-mono bg-white/[0.04] border border-white/[0.06] text-zinc-400"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0" onClick={(e) => e.stopPropagation()}>
+                <div className="flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
                   {project.sourceCode && (
                     <a
                       href={project.sourceCode}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-1.5 text-zinc-400 hover:text-white transition-colors"
+                      className="p-1.5 text-zinc-400 hover:text-white transition-colors rounded-md hover:bg-white/[0.06]"
                       aria-label="Source code"
                     >
                       <FaGithub size={14} />
@@ -195,7 +206,7 @@ export const Projects = ({ isFeaturedOnly = false }: ProjectsProps) => {
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-1.5 text-zinc-400 hover:text-white transition-colors"
+                    className="p-1.5 text-zinc-400 hover:text-white transition-colors rounded-md hover:bg-white/[0.06]"
                     aria-label="Live preview"
                   >
                     <ExternalLink size={14} />

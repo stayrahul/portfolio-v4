@@ -77,18 +77,23 @@ export const Contact = ({ isSimpleCTA = false }: ContactProps) => {
     return (
       <section id="contact" className="py-20 md:py-28">
         <div className="max-w-4xl mx-auto px-5 sm:px-8">
-          <div className="clean-card p-8 sm:p-12 text-center flex flex-col items-center">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono mb-6">
+          <div className="clean-card relative p-8 sm:p-14 text-center flex flex-col items-center overflow-hidden">
+            <div 
+              aria-hidden="true" 
+              className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[400px] h-[160px] bg-gradient-to-b from-white/[0.08] to-transparent blur-3xl rounded-full" 
+            />
+
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono mb-6 shadow-[inset_0_1px_0_rgba(16,185,129,0.15)]">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
               <span>Available for new projects</span>
             </div>
 
-            <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight font-display mb-3">
-              Let&apos;s build something together
+            <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight font-display mb-3 bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent">
+              Let&apos;s build something exceptional
             </h2>
 
             <p className="text-xs sm:text-sm text-zinc-400 max-w-md leading-relaxed font-light mb-8">
-              Whether you need a full-stack web application, a modern redesign, or technical consulting, I&apos;m always open to discussing new opportunities.
+              Whether you need a full-stack web application, architecture consulting, or a modern high-performance redesign, my inbox is always open.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-3">

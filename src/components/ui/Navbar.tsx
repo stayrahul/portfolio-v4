@@ -13,33 +13,33 @@ export const Navbar = () => {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#09090b]/80 backdrop-blur-md border-b border-white/[0.06] transition-colors">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
+      <header className="sticky top-3.5 z-50 max-w-4xl mx-auto px-4 transition-all">
+        <div className="h-12 px-3 sm:px-4 rounded-full bg-[#0c0c10]/80 backdrop-blur-xl border border-white/[0.09] shadow-[0_8px_32px_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.1)] flex items-center justify-between">
           {/* Logo / Name */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 group"
+            className="flex items-center gap-2 group"
           >
-            <div className="h-6 w-6 rounded-md bg-white/[0.06] border border-white/10 flex items-center justify-center text-[11px] font-mono font-bold text-zinc-200 group-hover:border-white/30 group-hover:text-white transition-all">
+            <div className="h-6 w-6 rounded-full bg-white/[0.08] border border-white/15 flex items-center justify-center text-[10px] font-mono font-bold text-zinc-100 group-hover:border-white/40 group-hover:bg-white/15 transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
               SK
             </div>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-sm font-semibold text-zinc-100 group-hover:text-white transition-colors tracking-tight">
+              <span className="text-xs sm:text-sm font-semibold text-zinc-100 group-hover:text-white transition-colors tracking-tight">
                 Sushant Kushwaha
               </span>
-              <span className="text-[11px] text-zinc-500 font-mono hidden sm:inline">
+              <span className="text-[10px] text-zinc-500 font-mono hidden md:inline">
                 (Rahul) • @stayrahul
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden md:flex items-center gap-1 bg-white/[0.03] border border-white/[0.05] p-1 rounded-full shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 href={item.link}
-                className="text-xs text-zinc-400 hover:text-zinc-100 transition-colors tracking-wide"
+                className="text-xs text-zinc-400 hover:text-white px-3 py-1 rounded-full hover:bg-white/[0.06] transition-all tracking-wide"
               >
                 {item.name}
               </Link>
@@ -47,53 +47,53 @@ export const Navbar = () => {
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <a
               href={selfData.socials.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-1.5 text-zinc-400 hover:text-white transition-colors"
+              className="p-1.5 text-zinc-400 hover:text-white transition-colors rounded-full hover:bg-white/[0.06]"
               aria-label="GitHub Profile"
             >
-              <FaGithub size={15} />
+              <FaGithub size={14} />
             </a>
             <a
               href={selfData.socials.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-1.5 text-zinc-400 hover:text-white transition-colors hidden sm:block"
+              className="p-1.5 text-zinc-400 hover:text-white transition-colors hidden sm:block rounded-full hover:bg-white/[0.06]"
               aria-label="LinkedIn Profile"
             >
-              <FaLinkedin size={15} />
+              <FaLinkedin size={14} />
             </a>
 
             <button
               onClick={() => setIsResumeOpen(true)}
-              className="btn-secondary text-xs py-1.5 px-3 rounded-md"
+              className="btn-secondary text-[11px] py-1 px-2.5 rounded-full"
             >
-              <FileText size={13} />
+              <FileText size={12} />
               <span>Resume</span>
             </button>
 
             {/* Mobile Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 text-zinc-400 hover:text-white md:hidden"
+              className="p-1.5 text-zinc-400 hover:text-white md:hidden rounded-full hover:bg-white/[0.06]"
               aria-label="Toggle Navigation Menu"
             >
-              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+              {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
             </button>
           </div>
         </div>
 
         {/* Mobile Menu Dropdown */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-b border-white/[0.08] bg-[#09090b] px-5 py-4 space-y-3">
-            <nav className="flex flex-col space-y-2">
+          <div className="md:hidden mt-2 rounded-2xl border border-white/[0.1] bg-[#0c0c10]/95 backdrop-blur-2xl p-4 shadow-2xl space-y-3">
+            <nav className="flex flex-col space-y-1">
               <Link
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-sm text-zinc-300 hover:text-white py-1"
+                className="text-xs text-zinc-300 hover:text-white py-1.5 px-2 rounded-lg hover:bg-white/[0.05]"
               >
                 Home
               </Link>
@@ -102,15 +102,15 @@ export const Navbar = () => {
                   key={item.name}
                   href={item.link}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-sm text-zinc-300 hover:text-white py-1"
+                  className="text-xs text-zinc-300 hover:text-white py-1.5 px-2 rounded-lg hover:bg-white/[0.05]"
                 >
                   {item.name}
                 </Link>
               ))}
             </nav>
 
-            <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between">
-              <span className="text-xs text-zinc-500 font-mono">Available for projects</span>
+            <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between">
+              <span className="text-[11px] text-zinc-500 font-mono">Available for projects</span>
               <Link
                 href="/contact"
                 onClick={() => setMobileMenuOpen(false)}
