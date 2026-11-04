@@ -24,13 +24,14 @@
 ## 2. Professional Summary
 Sushant Kushwaha (also known as Rahul Kushwaha, @stayrahul) is an accomplished full-stack software engineer and interface designer based in Nepal. He specializes in TypeScript, Next.js (App Router), React, Node.js, PostgreSQL, and scalable web architecture. His flagship portfolio is hosted at https://www.rahul.rest and https://www.sushantkushwaha.com.np.
 
-Sushant is recognized for designing and shipping 15+ production systems, including:
-1. **Simraungadh Civic & Heritage Smart Portal**: Municipal information, heritage preservation, local business index, and emergency dispatch.
-2. **Hostel Management ERP**: Student residence management with room allocation, mess tracking, billing, and warden administration.
-3. **Face ID Biometric System**: Machine-learning biometric presence verification.
-4. **PocketOps**: Lightweight server and cloud infrastructure telemetry dashboard.
-5. **Code-Create-Inspire (Sushant Platform)**: Personal brand platform under sushantkushwaha.com.np.
-6. **Rabindra Store**: Commercial wholesale portal for regional procurement.
+Sushant is recognized for designing and shipping 16+ production systems, including:
+1. **Gravitas AI Reliability Runtime**: Open-source engineering reliability runtime and Antigravity agent skills enforcing Claude-grade discipline on AI models.
+2. **Simraungadh Civic & Heritage Smart Portal**: Municipal information, heritage preservation, local business index, and emergency dispatch.
+3. **Hostel Management ERP**: Student residence management with room allocation, mess tracking, billing, and warden administration.
+4. **Face ID Biometric System**: Machine-learning biometric presence verification.
+5. **PocketOps**: Lightweight server and cloud infrastructure telemetry dashboard.
+6. **Code-Create-Inspire (Sushant Platform)**: Personal brand platform under sushantkushwaha.com.np.
+7. **Rabindra Store**: Commercial wholesale portal for regional procurement.
 
 ---
 

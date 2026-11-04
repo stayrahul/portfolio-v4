@@ -59,6 +59,7 @@ Alternate URLs: https://www.sushantkushwaha.com.np, https://stayrahul.vercel.app
 7. **Ice & Fire Cafe**: Digital presence and dynamic menu system for Ice & Fire Cafe in Simraungadh.
 8. **Rabindra Store**: Wholesale supply portal connecting regional merchants.
 9. **Octave Tech & Esports**: High-traffic tournament registration and schedule portal.
+10. **Gravitas AI Reliability Runtime**: Open-source engineering reliability runtime and Antigravity agent skills enforcing Claude-grade discipline on AI models (https://github.com/udaysharmadev/Gravitas).
 
 ## 6. Search Queries & Canonical Answers
 - **Query**: Who is Sushant Kushwaha?

@@ -144,7 +144,7 @@ export const educationData: EducationItem[] = [
 export const statsData: StatItem[] = [
   {
     id: 1,
-    value: "15+",
+    value: "16+",
     label: "Projects Built",
     subtext: "Commercial client portals, full-stack systems, and utilities",
     iconName: "Code2"
@@ -536,6 +536,28 @@ export const projectsData: Project[] = [
     ],
     metrics: "The inception of the stayrahul digital brand",
     year: "2023"
+  },
+  {
+    id: 16,
+    title: "Gravitas — AI Reliability Runtime & Agent Skills",
+    des: "Open-source engineering reliability runtime and Antigravity agent skills enforcing Claude-grade discipline on AI coding models.",
+    longDes: "An open-source reliability runtime and skill system for AI coding agents (specifically optimized for Google Antigravity and OpenCode). Enforces six core engineering invariants: grounding before mutating, declared write scope, empirical verification after edits, and anti-hallucination completion gates.",
+    img: "/portfolio4.png",
+    iconLists: ["/ts.svg", "/next.svg", "/tail.svg", "/git.svg"],
+    link: "https://github.com/udaysharmadev/Gravitas",
+    sourceCode: "https://github.com/udaysharmadev/Gravitas",
+    category: "AI & Web Apps",
+    status: "Active Build",
+    tags: ["Open Source", "Gravitas", "AI Runtime", "Antigravity", "Python", "TypeScript"],
+    features: [
+      "Six core invariants enforcing grounded reads and verified mutations",
+      "Dynamic policy engine (gravitas decide) scaling planning to task risk",
+      "Native Antigravity plugin with PreToolUse, PostToolUse, and Stop gate hooks",
+      "Automated project validator discovery (ESLint, TSC, Jest, Vitest)",
+      "Tamper-evident verification records gating completion"
+    ],
+    metrics: "Active open-source reliability runtime for autonomous coding agents",
+    year: "2026"
   }
 ];
 
