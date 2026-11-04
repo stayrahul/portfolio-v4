@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-[#09090b] text-zinc-100 selection:bg-zinc-800 selection:text-white pt-14">
+    <main className="min-h-screen bg-[#050507] text-zinc-100 selection:bg-zinc-800 selection:text-white pt-14">
       <ScrollProgress />
       <Navbar />
 

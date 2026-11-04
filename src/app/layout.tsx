@@ -79,7 +79,7 @@ export const metadata: Metadata = {
     url: "https://www.rahul.rest",
     title: "Sushant Kushwaha (Rahul Kushwaha) — Full-Stack Engineer (@stayrahul)",
     description:
-      "Official portfolio of Sushant Kushwaha (formerly Rahul Kushwaha, @stayrahul) — Full-stack engineer and BCSIT undergraduate at Quest International College. Explore 15+ production systems, engineering journey, and design architectures.",
+      "Official portfolio of Sushant Kushwaha (formerly Rahul Kushwaha, @stayrahul) — Full-stack engineer and BCSIT undergraduate at Quest International College. Explore 16+ production systems, engineering journey, and design architectures.",
     siteName: "Sushant Kushwaha (Rahul Kushwaha / @stayrahul)",
     images: [
       {
@@ -146,7 +146,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} antialiased bg-[#09090b] text-zinc-100 font-sans`}
+        className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} antialiased bg-[#050507] text-zinc-100 font-sans`}
       >
         {children}
       </body>

@@ -28,10 +28,10 @@ export const StatsBento = () => {
   }, []);
 
   return (
-    <section id="stats" className="py-12 border-b border-white/[0.06]">
+    <section id="stats" className="py-10 border-b border-white/[0.06]">
       <div className="max-w-4xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-          {/* Card 1: 15+ Production Builds */}
+          {/* Card 1: 16+ Production Builds */}
           <Link
             href="/projects"
             className="clean-card group p-5 flex flex-col justify-between sm:col-span-2 hover:border-white/[0.22] transition-all"
@@ -46,15 +46,15 @@ export const StatsBento = () => {
               </div>
 
               <div className="text-3xl sm:text-4xl font-bold tracking-tight text-white font-display mb-1">
-                15+ Builds
+                16+ Builds
               </div>
               <p className="text-xs text-zinc-400 leading-relaxed font-light">
-                Municipal civic portals, enterprise ERP suites, biometric authentication, and commercial commerce platforms.
+                Municipal civic portals, enterprise ERP suites, AI reliability runtimes, and commercial commerce platforms.
               </p>
             </div>
 
             <div className="flex flex-wrap gap-1.5 pt-4 mt-3 border-t border-white/[0.06]">
-              {["Simraungadh Civic", "Hostel ERP", "Face ID Mac", "PocketOps"].map((tag) => (
+              {["Simraungadh Civic", "Gravitas AI", "Hostel ERP", "Face ID Mac", "PocketOps"].map((tag) => (
                 <span
                   key={tag}
                   className="px-2 py-0.5 rounded text-[10px] font-mono bg-white/[0.04] border border-white/[0.06] text-zinc-300"
@@ -110,7 +110,7 @@ export const StatsBento = () => {
               <div className="text-xs text-zinc-400 font-mono mt-0.5">
                 Nepal (NPT)
               </div>
-              <div className="text-xs font-mono text-zinc-300 mt-2 font-semibold tabular-nums">
+              <div className="text-xs font-mono text-emerald-400 mt-2 font-semibold tabular-nums">
                 {nepalTime || "UTC+5:45"}
               </div>
             </div>

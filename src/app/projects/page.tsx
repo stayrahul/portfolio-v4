@@ -10,7 +10,7 @@ import { projectsData } from "@/data/portfolioData";
 export const metadata: Metadata = {
   title: "Projects & Engineering Archive | Sushant Kushwaha (Rahul Kushwaha / @stayrahul)",
   description:
-    "Explore 15+ commercial platforms, civic systems, developer tools, and portfolio architectures built by Sushant Kushwaha (formerly Rahul Kushwaha, @stayrahul).",
+    "Explore 16+ commercial platforms, civic systems, developer tools, and portfolio architectures built by Sushant Kushwaha (formerly Rahul Kushwaha, @stayrahul).",
   alternates: {
     canonical: "https://www.rahul.rest/projects",
   },
@@ -34,7 +34,7 @@ export default function ProjectsPage() {
   const activeCount = projectsData.filter((p) => p.status?.includes("Active")).length;
 
   return (
-    <main className="min-h-screen bg-[#09090b] text-zinc-100 selection:bg-zinc-800 selection:text-white pt-14">
+    <main className="min-h-screen bg-[#050507] text-zinc-100 selection:bg-zinc-800 selection:text-white pt-14">
       <ScrollProgress />
       <Navbar />
 

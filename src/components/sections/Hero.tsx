@@ -12,11 +12,11 @@ export const Hero = () => {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
 
   return (
-    <section id="home" className="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden">
+    <section id="home" className="relative pt-20 pb-14 md:pt-28 md:pb-20 overflow-hidden">
       {/* Subtle Ambient Backlight */}
       <div 
         aria-hidden="true" 
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[650px] h-[320px] bg-gradient-to-b from-violet-500/10 via-sky-500/5 to-transparent blur-3xl rounded-full opacity-60 -z-10" 
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[340px] bg-gradient-to-b from-indigo-500/10 via-sky-500/5 to-transparent blur-3xl rounded-full opacity-60 -z-10" 
       />
 
       <div className="max-w-4xl mx-auto px-5 sm:px-8">
@@ -50,8 +50,8 @@ export const Hero = () => {
                 </span>
               </div>
 
-              <p className="text-base sm:text-lg text-zinc-300 font-medium pt-1">
-                Full-Stack Software Engineer &amp; Product Designer
+              <p className="text-base sm:text-lg text-zinc-200 font-medium pt-1">
+                Full-Stack Software Engineer &amp; Product Architect
               </p>
             </div>
 
@@ -76,7 +76,7 @@ export const Hero = () => {
                 href="/projects"
                 className="btn-primary text-xs sm:text-sm"
               >
-                <span>View projects (15+)</span>
+                <span>View 16+ Production Builds</span>
                 <ArrowUpRight size={14} />
               </Link>
 

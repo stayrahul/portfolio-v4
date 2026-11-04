@@ -25,10 +25,11 @@ export const Projects = ({ isFeaturedOnly = false }: ProjectsProps) => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
+  const featuredIds = [1, 16, 3, 2, 4, 10];
+
   const filteredProjects = projectsData.filter((project) => {
     if (isFeaturedOnly) {
-      // Pick top 6 flagship & commercial projects
-      return [1, 2, 3, 4, 5, 6].includes(project.id);
+      return featuredIds.includes(project.id);
     }
 
     const matchesSearch =
@@ -45,26 +46,34 @@ export const Projects = ({ isFeaturedOnly = false }: ProjectsProps) => {
     return true;
   });
 
+  // Sort featured so Simraungadh and Gravitas lead
+  const displayProjects = isFeaturedOnly
+    ? [...filteredProjects].sort((a, b) => featuredIds.indexOf(a.id) - featuredIds.indexOf(b.id))
+    : filteredProjects;
+
   return (
     <section id="projects" className="py-16 md:py-24 border-b border-white/[0.06]">
       <div className="max-w-4xl mx-auto px-5 sm:px-8">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] font-mono text-zinc-400 mb-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+              <span>Selected Portfolio</span>
+            </div>
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white font-display">
-              {isFeaturedOnly ? "Selected Work" : "All Projects"}
+              {isFeaturedOnly ? "Featured Production Systems" : "All Projects Archive"}
             </h2>
             <p className="text-xs sm:text-sm text-zinc-400 mt-1">
               {isFeaturedOnly
-                ? "Commercial platforms, civic systems, and open-source applications."
-                : `A complete archive of ${projectsData.length}+ software projects and experiments.`}
+                ? "Civic portals, AI reliability frameworks, and full-stack commercial platforms."
+                : `A complete catalog of ${projectsData.length}+ software projects and experiments.`}
             </p>
           </div>
 
           {isFeaturedOnly ? (
             <Link
               href="/projects"
-              className="text-xs text-zinc-400 hover:text-white transition-colors flex items-center gap-1 font-mono tracking-wide"
+              className="text-xs text-zinc-400 hover:text-white transition-colors flex items-center gap-1.5 font-mono tracking-wide py-1"
             >
               <span>View full archive ({projectsData.length})</span>
               <ArrowRight size={13} />
@@ -105,8 +114,8 @@ export const Projects = ({ isFeaturedOnly = false }: ProjectsProps) => {
                 onClick={() => setFilter(f.key)}
                 className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                   filter === f.key
-                    ? "bg-white text-zinc-950 font-semibold"
-                    : "bg-zinc-900/50 text-zinc-400 hover:text-white hover:bg-zinc-800/50 border border-white/[0.06]"
+                    ? "bg-white text-zinc-950 font-semibold shadow-sm"
+                    : "bg-white/[0.04] text-zinc-400 hover:text-white hover:bg-white/[0.08] border border-white/[0.06]"
                 }`}
               >
                 {f.label}
@@ -117,7 +126,7 @@ export const Projects = ({ isFeaturedOnly = false }: ProjectsProps) => {
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredProjects.map((project) => (
+          {displayProjects.map((project) => (
             <div
               key={project.id}
               onClick={() => setSelectedProject(project)}
@@ -218,7 +227,7 @@ export const Projects = ({ isFeaturedOnly = false }: ProjectsProps) => {
         </div>
 
         {/* Empty state */}
-        {filteredProjects.length === 0 && (
+        {displayProjects.length === 0 && (
           <div className="py-16 text-center text-zinc-500 text-sm">
             No projects found matching your criteria.
           </div>
@@ -228,11 +237,11 @@ export const Projects = ({ isFeaturedOnly = false }: ProjectsProps) => {
       {/* Clean Project Detail Modal */}
       {selectedProject && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm">
-          <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl bg-[#111114] border border-white/[0.12] p-6 text-zinc-100 shadow-2xl">
+          <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#0c0c10] border border-white/[0.12] p-6 text-zinc-100 shadow-2xl">
             {/* Close Button */}
             <button
               onClick={() => setSelectedProject(null)}
-              className="absolute top-4 right-4 p-1.5 rounded-md text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+              className="absolute top-4 right-4 p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.08] transition-colors"
               aria-label="Close dialog"
             >
               <X size={18} />
@@ -240,7 +249,7 @@ export const Projects = ({ isFeaturedOnly = false }: ProjectsProps) => {
 
             {/* Header info */}
             <div className="flex items-center gap-2 mb-3 text-xs font-mono text-zinc-400">
-              <span className="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300">
+              <span className="px-2 py-0.5 rounded bg-white/[0.06] border border-white/[0.08] text-zinc-300">
                 {selectedProject.category}
               </span>
               <span>•</span>
@@ -258,7 +267,7 @@ export const Projects = ({ isFeaturedOnly = false }: ProjectsProps) => {
 
             {/* Preview Image */}
             {selectedProject.img && (
-              <div className="relative w-full aspect-[16/9] rounded-lg overflow-hidden bg-zinc-950 border border-white/[0.08] mb-6">
+              <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-zinc-950 border border-white/[0.08] mb-6 shadow-lg">
                 <Image
                   src={selectedProject.img}
                   alt={selectedProject.title}
@@ -283,9 +292,9 @@ export const Projects = ({ isFeaturedOnly = false }: ProjectsProps) => {
                   {selectedProject.features.map((feat, i) => (
                     <div
                       key={i}
-                      className="flex items-start gap-2 p-2.5 rounded-lg bg-zinc-900/60 border border-white/[0.05] text-xs text-zinc-300"
+                      className="flex items-start gap-2 p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.05] text-xs text-zinc-300"
                     >
-                      <CheckCircle2 size={13} className="text-zinc-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 size={13} className="text-emerald-400 shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -299,7 +308,7 @@ export const Projects = ({ isFeaturedOnly = false }: ProjectsProps) => {
                 {selectedProject.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2.5 py-1 rounded text-xs font-mono bg-zinc-900 border border-white/[0.07] text-zinc-400"
+                    className="px-2.5 py-1 rounded text-xs font-mono bg-white/[0.04] border border-white/[0.07] text-zinc-400"
                   >
                     {tag}
                   </span>
