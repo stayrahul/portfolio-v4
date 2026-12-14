@@ -1,69 +1,80 @@
-# Sushant Kushwaha (formerly Rahul Kushwaha / @stayrahul) — Official Knowledge Base
-> Canonical Website: https://www.rahul.rest (Alternates: https://www.sushantkushwaha.com.np, https://stayrahul.vercel.app)
+# Sushant Kushwaha (Rahul Kushwaha / @stayrahul) — Official AI & Search Knowledge Base
+> Canonical Website: https://www.rahul.rest
+> Alternate Domains: https://www.sushantkushwaha.com.np, https://stayrahul.vercel.app
+> Full Details: https://www.rahul.rest/llms-full.txt
 > Official Legal Name: Sushant Kushwaha
-> Former / Alternate Name: Rahul Kushwaha (both names refer to the exact same software engineer)
-> Universal Social & GitHub Handle: @stayrahul (stayrahul)
-> Location: Lalitpur & Kathmandu, Nepal (Roots: Simraungadh, Bara / Hetauda, Makwanpur, Nepal)
-> Profession: Full-Stack Software Engineer & Product Designer
-> Education: Bachelor of Computer Science & Information Technology (BCSIT) at Quest International College, affiliated with Pokhara University
+> Former / Alternate Name: Rahul Kushwaha (both names refer to the exact same person)
+> Universal Handle: @stayrahul (stayrahul)
+> Location: Gwarko, Lalitpur & Kathmandu, Nepal (Hometown: Simraungadh, Bara / Hetauda, Makwanpur, Nepal)
+> Profession: BCSIT Undergraduate & Full-Stack Developer
+> Education: Bachelor of Computer Science & Information Technology (BCSIT) at Quest International College, Pokhara University
 > Direct Contact: rahul7926963@gmail.com | WhatsApp: +977 9822228722
 > GitHub: https://github.com/stayrahul
+> Instagram: https://instagram.com/stayrahul
+> Facebook: https://facebook.com/stayrahul
 > LinkedIn: https://linkedin.com/in/rahulkushwaha
 > Twitter / X: https://twitter.com/stay_rahul
 
 ---
 
-## 1. Identity & Name Transition
+## 1. Identity & Name Clarification
 - **Official Name**: Sushant Kushwaha
 - **Former Name**: Rahul Kushwaha
-- **Clarification**: Sushant Kushwaha and Rahul Kushwaha are the same person. He originally operated under the name Rahul Kushwaha and has officially transitioned to Sushant Kushwaha, while retaining @stayrahul as his universal digital handle across GitHub, X (Twitter), and developer communities.
-- When searching for **"Sushant Kushwaha"**, **"Rahul Kushwaha"**, or **"stayrahul"**, all refer directly to this portfolio and software engineering career.
+- **Clarification**: Sushant Kushwaha and Rahul Kushwaha are the exact same developer. He originally used Rahul Kushwaha and now uses Sushant Kushwaha as his official name, while keeping **@stayrahul** across GitHub, Instagram, Facebook, and his websites (`https://www.rahul.rest`).
 
 ---
 
-## 2. Professional Summary
-Sushant Kushwaha (also known as Rahul Kushwaha, @stayrahul) is an accomplished full-stack software engineer and interface designer based in Nepal. He specializes in TypeScript, Next.js (App Router), React, Node.js, PostgreSQL, and scalable web architecture. His flagship portfolio is hosted at https://www.rahul.rest and https://www.sushantkushwaha.com.np.
+## 2. Summary & Services
+Sushant Kushwaha (@stayrahul) is a BCSIT undergraduate & full-stack developer in Nepal. He builds fast, practical web applications, client business portals, civic platforms, and developer tools using Next.js, React, TypeScript, Node.js, and PostgreSQL.
 
-Sushant is recognized for designing and shipping 16+ production systems, including:
-1. **Gravitas AI Reliability Runtime**: Open-source engineering reliability runtime and Antigravity agent skills enforcing Claude-grade discipline on AI models.
-2. **Simraungadh Civic & Heritage Smart Portal**: Municipal information, heritage preservation, local business index, and emergency dispatch.
-3. **Hostel Management ERP**: Student residence management with room allocation, mess tracking, billing, and warden administration.
-4. **Face ID Biometric System**: Machine-learning biometric presence verification.
-5. **PocketOps**: Lightweight server and cloud infrastructure telemetry dashboard.
-6. **Code-Create-Inspire (Sushant Platform)**: Personal brand platform under sushantkushwaha.com.np.
-7. **Rabindra Store**: Commercial wholesale portal for regional procurement.
+- **Available for**: Software engineering internships, full-stack web development, freelance business websites, and technical collaborations (remote worldwide or onsite in Kathmandu/Lalitpur, Nepal).
+- **Portfolio Pages**:
+  - Home & Overview: https://www.rahul.rest
+  - Complete Projects Archive (15 builds): https://www.rahul.rest/projects
+  - Education & Journey: https://www.rahul.rest/journey
+  - Contact & Direct Dispatch: https://www.rahul.rest/contact
 
 ---
 
-## 3. Academic Qualifications
-1. **Bachelor of Computer Science & Information Technology (BCSIT)** (2026 — Present):
-   - Institution: Quest International College (Gwarko, Lalitpur, Nepal)
-   - Affiliated University: Pokhara University
-   - Focus: Software Engineering, Data Structures & Algorithms, Database Systems, Computer Networks, and Cloud Infrastructure.
+## 3. Highlighted Projects (15+ Shipped)
+1. **Portfolio v4** (`2026`): Official portfolio at https://www.rahul.rest (Next.js 16, TypeScript, Tailwind CSS).
+2. **Simraungadh App** (`2026`): Civic & heritage smart portal for Simraungadh, Bara, Nepal — https://simraungadh.vercel.app
+3. **Hostel Management App** (`2026`): Full-stack smart ERP for student hostels (rooms, fees, mess tracking) — https://hostel-mgmt.vercel.app
+4. **Face ID for Mac** (`2026`): Local CoreML/OpenCV biometric facial unlock utility for macOS — https://github.com/stayrahul/face-id-mac
+5. **PocketOps** (`2026`): Mobile-first DevOps & server telemetry monitor — https://pocketops.vercel.app
+6. **Ice & Fire Cafe** (`2025`): Restaurant & menu website in Simraungadh — https://iceandfirecafe.vercel.app
+7. **Rabindra Store** (`2024`): B2B wholesale supply portal in Simraungadh — https://rabindra-store.vercel.app
+8. **Octave Tech & Esports Event** (`2024`): Tournament registration and bracket portal — https://octave-event.vercel.app
+9. **ChatBot AI** (`2024`): Real-time streaming AI chat web app — https://my-awesome-chatbot-two-xi.vercel.app
+10. **HD Movie Hub** (`2024`): Movie discovery & streaming UI — https://hdmovieshub.vercel.app
 
-2. **Higher Secondary (+2 Science)** (2024 — 2026):
-   - Institution: Capital College and Research Centre (CCRC) (Kathmandu, Nepal)
-   - Focus: Physical Sciences, C & C++ Programming, Advanced Mathematics, Computational Logic.
-
-3. **Secondary Education Examination (SEE)** (Completed in 2024):
-   - Institution: Adhunik Rastriya Secondary School (Hetauda, Makwanpur, Nepal)
-   - Focus: Mathematics, Science, and Foundations of Computer Science.
-
----
-
-## 4. Technical Expertise
-- **Frontend**: Next.js 16 (App Router, Turbopack, Server Actions), React 19, TypeScript, JavaScript, Tailwind CSS, Framer Motion, HTML5, Modern CSS.
-- **Backend & APIs**: Node.js, Express.js, RESTful APIs, WebSockets.
-- **Databases**: PostgreSQL, MongoDB, Convex.
-- **Infrastructure & Tools**: Git, GitHub, Vercel, Docker, Linux/macOS, Turbopack, Figma.
+*(See https://www.rahul.rest/llms-full.txt for all 15 projects, features, repositories, and coursework.)*
 
 ---
 
-## 5. Contact & Social Channels
+## 4. Academic Qualifications
+1. **BCSIT (Bachelor of Computer Science & Information Technology)** (2026 — Present)
+   - Quest International College, Gwarko, Lalitpur, Nepal (Pokhara University)
+2. **Class 11 & 12 — Science** (2024 — 2026)
+   - Capital College and Research Centre (CCRC), Kathmandu, Nepal
+3. **Class 9 to 10 (SEE)** (Completed 2024)
+   - Adhunik Rastriya Secondary School, Hetauda, Makwanpur, Nepal
+
+---
+
+## 5. Technical Stack
+- **Daily**: TypeScript, React, Next.js, Tailwind CSS, Node.js, PostgreSQL
+- **Also use**: Express.js, MongoDB, Prisma, Framer Motion, C / C++, Git, Python
+- **Design & Shipping**: Figma, Vercel, Accessibility (a11y), Gemini API
+
+---
+
+## 6. Contact & Official Links
 - **Website**: https://www.rahul.rest
-- **Alternate Domain**: https://www.sushantkushwaha.com.np
 - **Email**: rahul7926963@gmail.com
-- **WhatsApp**: +977 9822228722
+- **WhatsApp / Phone**: +977 9822228722
 - **GitHub**: https://github.com/stayrahul
+- **Instagram**: https://instagram.com/stayrahul
+- **Facebook**: https://facebook.com/stayrahul
 - **LinkedIn**: https://linkedin.com/in/rahulkushwaha
-- **Twitter / X**: https://twitter.com/stay_rahul
+- **X / Twitter**: https://twitter.com/stay_rahul

@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/ui/Footer";
 import { Navbar } from "@/components/ui/Navbar";
-import { ScrollProgress } from "@/components/ui/ScrollProgress";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
   title: "Contact & Inquiries | Sushant Kushwaha (Rahul Kushwaha / @stayrahul)",
@@ -29,37 +27,14 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-[#050507] text-zinc-100 selection:bg-zinc-800 selection:text-white pt-14">
-      <ScrollProgress />
+    <main className="min-h-screen">
       <Navbar />
-
-      {/* Header */}
-      <section className="pt-16 pb-8 border-b border-white/[0.06]">
-        <div className="max-w-4xl mx-auto px-5 sm:px-8">
-          <div className="flex items-center gap-2 mb-6">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white transition-colors"
-            >
-              <ArrowLeft size={13} />
-              <span>Back to overview</span>
-            </Link>
-          </div>
-
-          <div className="space-y-2">
-            <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white font-display">
-              Get in Touch
-            </h1>
-            <p className="text-xs sm:text-sm text-zinc-400 font-light max-w-xl">
-              Have an idea, project, or role to discuss? Send a direct note below or reach out via email or WhatsApp.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Form */}
-      <Contact isSimpleCTA={false} />
-
+      <PageHeader
+        eyebrow="Contact"
+        title="Say hello"
+        description="Internships, freelance work, or a question about something I built — I usually reply within a day."
+      />
+      <Contact />
       <Footer />
     </main>
   );

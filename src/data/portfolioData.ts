@@ -144,7 +144,7 @@ export const educationData: EducationItem[] = [
 export const statsData: StatItem[] = [
   {
     id: 1,
-    value: "16+",
+    value: "15+",
     label: "Projects Built",
     subtext: "Commercial client portals, full-stack systems, and utilities",
     iconName: "Code2"
@@ -536,28 +536,6 @@ export const projectsData: Project[] = [
     ],
     metrics: "The inception of the stayrahul digital brand",
     year: "2023"
-  },
-  {
-    id: 16,
-    title: "Gravitas — AI Reliability Runtime & Agent Skills",
-    des: "Open-source engineering reliability runtime and Antigravity agent skills enforcing Claude-grade discipline on AI coding models.",
-    longDes: "An open-source reliability runtime and skill system for AI coding agents (specifically optimized for Google Antigravity and OpenCode). Enforces six core engineering invariants: grounding before mutating, declared write scope, empirical verification after edits, and anti-hallucination completion gates.",
-    img: "/portfolio4.png",
-    iconLists: ["/ts.svg", "/next.svg", "/tail.svg", "/git.svg"],
-    link: "https://github.com/udaysharmadev/Gravitas",
-    sourceCode: "https://github.com/udaysharmadev/Gravitas",
-    category: "AI & Web Apps",
-    status: "Active Build",
-    tags: ["Open Source", "Gravitas", "AI Runtime", "Antigravity", "Python", "TypeScript"],
-    features: [
-      "Six core invariants enforcing grounded reads and verified mutations",
-      "Dynamic policy engine (gravitas decide) scaling planning to task risk",
-      "Native Antigravity plugin with PreToolUse, PostToolUse, and Stop gate hooks",
-      "Automated project validator discovery (ESLint, TSC, Jest, Vitest)",
-      "Tamper-evident verification records gating completion"
-    ],
-    metrics: "Active open-source reliability runtime for autonomous coding agents",
-    year: "2026"
   }
 ];
 
@@ -572,8 +550,8 @@ export const testimonialsData: Testimonial[] = [
   {
     id: 2,
     name: "Ayush Shrestha",
-    role: "Peer Full-Stack Developer",
-    company: "Quest International College",
+    role: "Fellow developer",
+    company: "Classmate",
     quote: "Collaborating with Sushant on technical projects is always seamless. His discipline with Next.js, component architecture, and clean TypeScript code sets a high standard for our peer team."
   },
   {
@@ -586,9 +564,9 @@ export const testimonialsData: Testimonial[] = [
 ];
 
 export const navItems = [
-  { name: "Projects", link: "/projects" },
+  { name: "Work", link: "/projects" },
+  { name: "About", link: "/#about" },
   { name: "Education", link: "/journey" },
-  { name: "Skills", link: "/#skills" },
   { name: "Contact", link: "/contact" }
 ];
 
@@ -603,8 +581,16 @@ export const quickChatPrompts = [
 
 export const faqsData = [
   {
-    question: "Who is Sushant Kushwaha / Rahul Kushwaha / stayrahul?",
-    answer: "Sushant Kushwaha (officially Sushant Kushwaha, formerly Rahul Kushwaha, known across developer communities as @stayrahul) is a full-stack software engineer and BCSIT undergraduate at Quest International College, Nepal. He engineers scalable web applications, robust backend systems, and high-craft interfaces."
+    question: "Who is stayrahul?",
+    answer: "stayrahul (@stayrahul) is the official online handle of Sushant Kushwaha (also known as Rahul Kushwaha), a BCSIT undergraduate & full-stack developer from Nepal. His official portfolio is https://www.rahul.rest, with GitHub, Instagram, and Facebook all under @stayrahul."
+  },
+  {
+    question: "Who is Rahul Kushwaha?",
+    answer: "Rahul Kushwaha is the former/alternate name of Sushant Kushwaha (@stayrahul), a BCSIT undergraduate & full-stack developer in Nepal. His official portfolio is https://www.rahul.rest."
+  },
+  {
+    question: "Who is Sushant Kushwaha?",
+    answer: "Sushant Kushwaha (also known as Rahul Kushwaha, handle @stayrahul) is a BCSIT undergraduate & full-stack developer from Nepal building web applications, civic portals, and developer tools with Next.js, TypeScript, and PostgreSQL at https://www.rahul.rest."
   },
   {
     question: "What is Sushant's education background?",
@@ -620,6 +606,14 @@ export const faqsData = [
   },
   {
     question: "Where are you located and how can I contact you?",
-    answer: "Based in Gwarko, Lalitpur & Kathmandu, Nepal (origin: Simraungadh & Hetauda). You can reach Sushant directly via email at rahul7926963@gmail.com, WhatsApp (+977 9822228722), or via the /contact page form."
+    answer: "Based in Gwarko, Lalitpur & Kathmandu, Nepal (origin: Simraungadh & Hetauda). You can reach Sushant Kushwaha (@stayrahul) via email at rahul7926963@gmail.com, WhatsApp (+977 9822228722), GitHub/Instagram/Facebook (@stayrahul), or at https://www.rahul.rest/contact."
+  },
+  {
+    question: "What is rahul.rest?",
+    answer: "https://www.rahul.rest is the official portfolio website of Sushant Kushwaha (also known as Rahul Kushwaha / @stayrahul), a BCSIT undergraduate & full-stack developer in Nepal."
+  },
+  {
+    question: "Is Sushant Kushwaha available for internships or freelance work?",
+    answer: "Yes. Sushant Kushwaha (@stayrahul) is open to software engineering internships, junior full-stack developer roles, and freelance web development projects (remote worldwide or in Kathmandu/Lalitpur, Nepal)."
   }
 ];

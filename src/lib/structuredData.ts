@@ -1,9 +1,8 @@
-import { selfData, projectsData, educationData, skillsData } from "@/data/portfolioData";
+import { selfData, projectsData, educationData, skillsData, faqsData } from "@/data/portfolioData";
 
 export function generateStructuredData() {
   const baseUrl = "https://www.rahul.rest";
 
-  // 1. Primary Person Schema: Sushant Kushwaha (formerly Rahul Kushwaha / @stayrahul)
   const personSchema = {
     "@type": "Person",
     "@id": `${baseUrl}/#person`,
@@ -20,20 +19,40 @@ export function generateStructuredData() {
       "Rahul Kushwaha Nepal",
       "Sushant Kushwaha Developer",
       "Rahul Kushwaha Developer",
-      "Sushant Kushwaha Software Engineer",
-      "Rahul Kushwaha Software Engineer",
     ],
     givenName: "Sushant",
     additionalName: "Rahul",
     familyName: "Kushwaha",
     identifier: "stayrahul",
     url: baseUrl,
+    mainEntityOfPage: baseUrl,
     image: `${baseUrl}/profile.png`,
-    jobTitle: "Full-Stack Software Engineer & Product Designer",
+    jobTitle: "BCSIT Undergraduate & Full-Stack Developer",
+    homeLocation: {
+      "@type": "Place",
+      name: "Simraungadh, Bara & Hetauda, Makwanpur, Nepal",
+    },
+    workLocation: {
+      "@type": "Place",
+      name: "Gwarko, Lalitpur & Kathmandu, Nepal",
+    },
+    seeks: {
+      "@type": "Demand",
+      name: "Software Engineering Internships & Freelance Web Development",
+    },
+    hasOccupation: {
+      "@type": "Occupation",
+      name: "Full-Stack Developer",
+      occupationLocation: {
+        "@type": "Country",
+        name: "Nepal",
+      },
+      skills: skillsData.join(", "),
+    },
     description:
-      "Sushant Kushwaha (officially Sushant Kushwaha, formerly Rahul Kushwaha, widely recognized across developer communities as @stayrahul) is a Nepalese full-stack software engineer and BCSIT undergraduate at Quest International College, Lalitpur (affiliated with Pokhara University). He architects and develops scalable web systems, distributed APIs, and accessible digital interfaces.",
+      "Sushant Kushwaha (also known as Rahul Kushwaha, @stayrahul) is a BCSIT undergraduate & full-stack developer based in Lalitpur & Kathmandu, Nepal. He builds fast, practical web applications, civic portals, and developer tools using Next.js, TypeScript, Node.js, and PostgreSQL.",
     disambiguatingDescription:
-      "Official personal identity and engineering portfolio of Sushant Kushwaha, formerly known as Rahul Kushwaha, using the universal handle @stayrahul. Developer of Simraungadh Civic Portal, Hostel Management ERP, Face Recognition Attendance System, PocketOps, and Code-Create-Inspire.",
+      "Official personal identity and developer portfolio of Sushant Kushwaha, a.k.a. Rahul Kushwaha (@stayrahul), at https://www.rahul.rest.",
     email: selfData.email,
     telephone: selfData.phone,
     gender: "Male",
@@ -57,86 +76,82 @@ export function generateStructuredData() {
     })),
     sameAs: [
       selfData.socials.github,
-      selfData.socials.twitter,
-      "https://x.com/stayrahul",
-      selfData.socials.linkedin,
       selfData.socials.instagram,
       selfData.socials.facebook,
+      selfData.socials.linkedin,
+      selfData.socials.twitter,
+      "https://x.com/stayrahul",
       selfData.socials.tiktok,
-      selfData.socials.whatsapp,
       "https://www.rahul.rest",
       "https://rahul.rest",
-      "https://stayrahul.vercel.app",
       "https://www.sushantkushwaha.com.np",
+    ],
+    makesOffer: [
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Full-Stack Web Development",
+          description: "Next.js, React, TypeScript, Node.js, and PostgreSQL web applications.",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Software Engineering Internships & Freelance Projects",
+          description: "Available for internships, freelance web apps, and client portals.",
+        },
+      },
     ],
     knowsAbout: [
       ...skillsData,
-      "Software Engineering",
-      "Full-Stack Web Architecture",
-      "Next.js 16",
-      "React 19",
+      "Full-Stack Web Development",
+      "Next.js",
+      "React",
       "TypeScript",
-      "Modern UI/UX Design",
-      "Design Systems",
-      "Tailwind CSS",
       "PostgreSQL",
       "MongoDB",
-      "RESTful APIs",
-      "Distributed Systems",
+      "Node.js",
+      "Tailwind CSS",
       "Computer Science (BCSIT)",
-      "Simraungadh Civic Tech",
-      "ERP Systems",
-      "Biometrics & Authentication",
     ],
   };
 
-  // 2. WebSite Schema
   const websiteSchema = {
     "@type": "WebSite",
     "@id": `${baseUrl}/#website`,
     url: baseUrl,
-    name: "Sushant Kushwaha (Rahul Kushwaha / stayrahul)",
+    name: "Sushant Kushwaha (Rahul Kushwaha / @stayrahul)",
     alternateName: [
       "Sushant Kushwaha Portfolio",
       "Rahul Kushwaha Portfolio",
       "stayrahul",
-      "stay_rahul",
-      "Sushant Kushwaha",
-      "Rahul Kushwaha",
       "rahul.rest",
       "www.rahul.rest",
-      "sushantkushwaha.com.np",
     ],
     description:
-      "Official portfolio website of Sushant Kushwaha (formerly Rahul Kushwaha, @stayrahul) — Full-stack software engineer and BCSIT student at Quest International College, Lalitpur, Nepal.",
-    publisher: {
-      "@id": `${baseUrl}/#person`,
-    },
-    author: {
-      "@id": `${baseUrl}/#person`,
-    },
+      "Official portfolio of Sushant Kushwaha (a.k.a. Rahul Kushwaha, @stayrahul) — BCSIT undergraduate & full-stack developer in Nepal.",
+    publisher: { "@id": `${baseUrl}/#person` },
+    author: { "@id": `${baseUrl}/#person` },
     inLanguage: "en-US",
   };
 
-  // 3. ProfilePage Schema
   const profilePageSchema = {
     "@type": "ProfilePage",
     "@id": `${baseUrl}/#profilepage`,
     url: baseUrl,
-    name: "Sushant Kushwaha (formerly Rahul Kushwaha • @stayrahul) Portfolio",
+    name: "Sushant Kushwaha (Rahul Kushwaha • @stayrahul)",
     description:
-      "Official professional profile, project showcase, and academic background of Sushant Kushwaha (Rahul Kushwaha / @stayrahul).",
-    mainEntity: {
-      "@id": `${baseUrl}/#person`,
-    },
+      "Official profile, projects, education, and contact information for Sushant Kushwaha (@stayrahul).",
+    mainEntity: { "@id": `${baseUrl}/#person` },
   };
 
-  // 4. ItemList Schema for Projects
   const itemListSchema = {
     "@type": "ItemList",
     "@id": `${baseUrl}/#projects`,
-    name: "Software Applications & Projects by Sushant Kushwaha (Rahul Kushwaha / @stayrahul)",
-    description: "Production web applications, commercial portals, and systems developed by Sushant Kushwaha.",
+    name: "Projects by Sushant Kushwaha (@stayrahul)",
+    description: "Web applications, client portals, and tools built by Sushant Kushwaha.",
     numberOfItems: projectsData.length,
     itemListElement: projectsData.map((project, idx) => ({
       "@type": "ListItem",
@@ -144,14 +159,29 @@ export function generateStructuredData() {
       item: {
         "@type": "SoftwareApplication",
         name: project.title,
-        description: project.des,
+        description: project.longDes || project.des,
         url: project.link,
+        ...(project.sourceCode ? { codeRepository: project.sourceCode } : {}),
+        ...(project.year ? { datePublished: project.year } : {}),
+        ...(project.tags ? { keywords: project.tags.join(", ") } : {}),
+        ...(project.features ? { featureList: project.features } : {}),
         image: project.img ? `${baseUrl}${project.img}` : `${baseUrl}/profile.png`,
         applicationCategory: "WebApplication",
         operatingSystem: "Web",
-        author: {
-          "@id": `${baseUrl}/#person`,
-        },
+        author: { "@id": `${baseUrl}/#person` },
+      },
+    })),
+  };
+
+  const faqSchema = {
+    "@type": "FAQPage",
+    "@id": `${baseUrl}/#faq`,
+    mainEntity: faqsData.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
       },
     })),
   };
@@ -163,6 +193,7 @@ export function generateStructuredData() {
       websiteSchema,
       profilePageSchema,
       itemListSchema,
+      faqSchema,
     ],
   };
 }

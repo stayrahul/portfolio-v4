@@ -1,303 +1,335 @@
 "use client";
 
 import { useState, FormEvent } from "react";
-import { Check, Copy, ArrowRight, ArrowUpRight } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
+import { Check, Copy, ArrowUpRight, Mail } from "lucide-react";
+import { FaWhatsapp, FaGithub, FaLinkedin } from "react-icons/fa";
 import { selfData } from "@/data/portfolioData";
 import { copyToClipboard } from "@/lib/clipboard";
-import Link from "next/link";
-
-const topicPresets = [
-  "New Project",
-  "Freelance Opportunity",
-  "Engineering Role",
-  "Collaboration",
-  "General Inquiry"
-];
 
 interface ContactProps {
   isSimpleCTA?: boolean;
 }
 
+const topics = ["Internship", "Project", "Freelance", "Just saying hi"];
+
 export const Contact = ({ isSimpleCTA = false }: ContactProps) => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [topic, setTopic] = useState("Project");
   const [messageText, setMessageText] = useState("");
-  const [selectedTopic, setSelectedTopic] = useState<string>("New Project");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  const handleCopyEmail = async () => {
+  const handleCopy = async () => {
     await copyToClipboard(selfData.email);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
+
+  const mailtoFallbackUrl = `mailto:${selfData.email}?subject=${encodeURIComponent(
+    `[Portfolio] ${topic} from ${name || "Visitor"}`
+  )}&body=${encodeURIComponent(
+    `From: ${name} (${email})\n\n${messageText}`
+  )}`;
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
     setErrorMsg(null);
+    setStatusMessage(null);
 
     try {
-      const response = await fetch("/api/contact", {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, topic, message: messageText }),
+      });
+      const data = await res.json().catch(() => null);
+
+      if (res.ok && data?.success) {
+        if (!data.smtpConfigured) {
+          // Dispatch from browser with keepalive so FormSubmit completes even if the user navigates away
+          void fetch("https://formsubmit.co/ajax/d16a7560095faf23cca6ebee410d1dad", {
+            method: "POST",
+            keepalive: true,
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({
+              name,
+              email,
+              _replyto: email,
+              _subject: `[Portfolio] ${topic} — from ${name}`,
+              topic,
+              message: messageText,
+            }),
+          }).catch(() => {});
+        }
+        setStatusMessage(data.message || `Message sent to ${selfData.email}.`);
+        setName("");
+        setEmail("");
+        setMessageText("");
+        return;
+      }
+
+      if (data?.activationRequired) {
+        throw new Error(data.error);
+      }
+
+      // Direct browser FormSubmit fallback if server-side request couldn't reach FormSubmit
+      const fsRes = await fetch("https://formsubmit.co/ajax/d16a7560095faf23cca6ebee410d1dad", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Accept: "application/json",
         },
         body: JSON.stringify({
           name,
           email,
-          topic: selectedTopic || "General Inquiry",
+          _replyto: email,
+          _subject: `[Portfolio] ${topic} — from ${name}`,
+          topic,
           message: messageText,
         }),
       });
+      const fsData = await fsRes.json().catch(() => null);
 
-      const data = await response.json();
-
-      if (response.ok && data.success) {
-        setSubmitted(true);
+      if (fsRes.ok && (fsData?.success === "true" || fsData?.success === true)) {
+        setStatusMessage(`Message sent to ${selfData.email}.`);
         setName("");
         setEmail("");
         setMessageText("");
-      } else {
-        throw new Error(data.error || "Unable to send message.");
+        return;
       }
+
+      const fsMsg = typeof fsData?.message === "string" ? fsData.message : "";
+      if (/activat/i.test(fsMsg)) {
+        throw new Error(
+          `Check ${selfData.email} for the FormSubmit activation email and click "Activate Form" once — or add GMAIL_APP_PASSWORD in .env.local.`
+        );
+      }
+
+      throw new Error(data?.error || "Couldn't send automatically.");
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Failed to send message. Please email directly.";
-      setErrorMsg(message);
+      setErrorMsg(
+        err instanceof Error ? err.message : "Couldn't send that. Try opening your email app below."
+      );
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  // Home Page Minimal CTA Version
+  const formElement = (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      {!isSimpleCTA && (
+        <div className="space-y-2">
+          <span className="text-sm text-[var(--muted)] block">Topic</span>
+          <div className="flex flex-wrap gap-1.5">
+            {topics.map((t) => (
+              <button
+                key={t}
+                type="button"
+                onClick={() => setTopic(t)}
+                className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm transition-colors cursor-pointer ${
+                  topic === t
+                    ? "bg-[var(--foreground)] text-[var(--background)] font-medium"
+                    : "bg-[var(--surface-alt)] text-[var(--muted)] hover:text-[var(--foreground)]"
+                }`}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="space-y-1.5">
+          <label htmlFor={isSimpleCTA ? "home-name" : "name"} className="text-sm text-[var(--muted)]">
+            Name
+          </label>
+          <input
+            id={isSimpleCTA ? "home-name" : "name"}
+            required
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Your name"
+            className="clean-input"
+          />
+        </div>
+        <div className="space-y-1.5">
+          <label htmlFor={isSimpleCTA ? "home-email" : "email"} className="text-sm text-[var(--muted)]">
+            Email
+          </label>
+          <input
+            id={isSimpleCTA ? "home-email" : "email"}
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@example.com"
+            className="clean-input"
+          />
+        </div>
+      </div>
+
+      <div className="space-y-1.5">
+        <label htmlFor={isSimpleCTA ? "home-message" : "message"} className="text-sm text-[var(--muted)]">
+          Message
+        </label>
+        <textarea
+          id={isSimpleCTA ? "home-message" : "message"}
+          required
+          rows={isSimpleCTA ? 4 : 6}
+          value={messageText}
+          onChange={(e) => setMessageText(e.target.value)}
+          placeholder="What's on your mind?"
+          className="clean-input resize-none"
+        />
+      </div>
+
+      <div className="flex flex-wrap items-center gap-3">
+        <button type="submit" disabled={isSubmitting} className="btn-primary disabled:opacity-50">
+          {isSubmitting ? "Sending…" : "Send message"}
+        </button>
+
+        {errorMsg && (
+          <a href={mailtoFallbackUrl} className="btn-secondary text-xs">
+            <Mail size={14} /> Open in Email App
+          </a>
+        )}
+      </div>
+
+      {statusMessage && (
+        <p className="text-sm text-[var(--status)] flex items-center gap-2">
+          <Check size={15} className="shrink-0" />
+          <span>{statusMessage}</span>
+        </p>
+      )}
+      {errorMsg && <p className="text-sm text-red-400">{errorMsg}</p>}
+    </form>
+  );
+
   if (isSimpleCTA) {
     return (
-      <section id="contact" className="py-20 md:py-28">
-        <div className="max-w-4xl mx-auto px-5 sm:px-8">
-          <div className="clean-card relative p-8 sm:p-14 text-center flex flex-col items-center overflow-hidden">
-            <div 
-              aria-hidden="true" 
-              className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[400px] h-[160px] bg-gradient-to-b from-white/[0.08] to-transparent blur-3xl rounded-full" 
-            />
-
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono mb-6 shadow-[inset_0_1px_0_rgba(16,185,129,0.15)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-              <span>Available for new projects</span>
-            </div>
-
-            <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight font-display mb-3 bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent">
-              Let&apos;s build something exceptional
+      <section id="contact" className="py-16 md:py-24 border-t border-[var(--border)]">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
+          <div className="md:col-span-5">
+            <div className="eyebrow mb-3">Contact</div>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--foreground)] leading-[1.1]">
+              Got an idea, an internship, or just want to talk code?
             </h2>
 
-            <p className="text-xs sm:text-sm text-zinc-400 max-w-md leading-relaxed font-light mb-8">
-              Whether you need a full-stack web application, architecture consulting, or a modern high-performance redesign, my inbox is always open.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center gap-3">
-              <Link
-                href="/contact"
-                className="btn-primary text-xs sm:text-sm w-full sm:w-auto"
+            <div className="mt-7 flex flex-wrap items-center gap-2">
+              <a
+                href={`mailto:${selfData.email}`}
+                className="text-base sm:text-lg text-[var(--foreground)] underline decoration-[var(--accent)] decoration-2 underline-offset-[5px] hover:text-[var(--accent)] transition-colors break-all"
               >
-                <span>Open contact form</span>
-                <ArrowRight size={14} />
-              </Link>
-
+                {selfData.email}
+              </a>
               <button
-                onClick={handleCopyEmail}
-                className="btn-secondary text-xs sm:text-sm w-full sm:w-auto"
+                type="button"
+                onClick={handleCopy}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--surface-alt)] transition-colors cursor-pointer"
+                aria-label="Copy email"
               >
-                {copiedEmail ? (
+                {copied ? (
                   <>
-                    <Check size={14} className="text-emerald-400" />
-                    <span>Email copied</span>
+                    <Check size={13} className="text-[var(--status)]" />
+                    <span className="text-[var(--status)]">Copied</span>
                   </>
                 ) : (
                   <>
-                    <Copy size={14} />
-                    <span>Copy email</span>
+                    <Copy size={13} />
+                    <span>Copy</span>
                   </>
                 )}
               </button>
+            </div>
 
+            <div className="mt-6 flex flex-wrap gap-3">
               <a
                 href={selfData.socials.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-secondary text-xs sm:text-sm w-full sm:w-auto"
+                className="btn-secondary text-xs"
               >
-                <FaWhatsapp size={14} className="text-emerald-400" />
-                <span>WhatsApp</span>
+                <FaWhatsapp size={14} /> WhatsApp
               </a>
             </div>
           </div>
+
+          <div className="md:col-span-7 card p-5 sm:p-7">{formElement}</div>
         </div>
       </section>
     );
   }
 
-  // Dedicated /contact Page Full Form Version
   return (
-    <section id="contact" className="py-12 sm:py-20">
-      <div className="max-w-4xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr] gap-8 items-start">
-          {/* Main Form */}
-          <div className="clean-card p-6 sm:p-8">
-            <h2 className="text-lg font-semibold text-white mb-2">Send a message</h2>
-            <p className="text-xs text-zinc-400 mb-6">
-              Fill out the details below and I&apos;ll get back to you within 24 hours.
-            </p>
+    <section id="contact" className="pb-24">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-12">
+        <div className="md:col-span-7 card p-6 sm:p-8">{formElement}</div>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-1.5">
-                <label className="text-xs text-zinc-400 font-mono">Topic</label>
-                <div className="flex flex-wrap gap-1.5">
-                  {topicPresets.map((t) => (
-                    <button
-                      key={t}
-                      type="button"
-                      onClick={() => setSelectedTopic(t)}
-                      className={`px-3 py-1.5 rounded-md text-xs transition-colors cursor-pointer ${
-                        selectedTopic === t
-                          ? "bg-white text-zinc-950 font-semibold"
-                          : "bg-zinc-900 text-zinc-400 hover:text-white border border-white/[0.06]"
-                      }`}
-                    >
-                      {t}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-1.5">
-                  <label htmlFor="name" className="text-xs text-zinc-400 font-mono">
-                    Name
-                  </label>
-                  <input
-                    id="name"
-                    required
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Your name"
-                    className="clean-input"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label htmlFor="email" className="text-xs text-zinc-400 font-mono">
-                    Email
-                  </label>
-                  <input
-                    id="email"
-                    required
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@domain.com"
-                    className="clean-input"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <label htmlFor="message" className="text-xs text-zinc-400 font-mono">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  required
-                  rows={5}
-                  value={messageText}
-                  onChange={(e) => setMessageText(e.target.value)}
-                  placeholder="Share details about your project, timeline, or questions..."
-                  className="clean-input resize-none"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="btn-primary w-full text-xs sm:text-sm py-2.5 disabled:opacity-50"
+        <aside className="md:col-span-5 space-y-8 text-sm">
+          <div>
+            <div className="text-[var(--subtle)] mb-1.5">Email</div>
+            <div className="flex items-center gap-2">
+              <a
+                href={`mailto:${selfData.email}`}
+                className="text-[var(--foreground)] hover:text-[var(--accent)] break-all"
               >
-                <span>{isSubmitting ? "Sending..." : "Send message"}</span>
+                {selfData.email}
+              </a>
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="text-[var(--muted)] hover:text-[var(--foreground)] cursor-pointer"
+                aria-label="Copy email"
+              >
+                {copied ? <Check size={14} className="text-[var(--status)]" /> : <Copy size={14} />}
               </button>
-
-              {submitted && (
-                <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs text-center flex items-center justify-center gap-2">
-                  <Check size={14} />
-                  <span>Message sent successfully. I will respond to your email soon.</span>
-                </div>
-              )}
-
-              {errorMsg && (
-                <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-xs text-center">
-                  <span>{errorMsg}</span>
-                </div>
-              )}
-            </form>
-          </div>
-
-          {/* Direct channels sidebar */}
-          <div className="space-y-4">
-            <div className="clean-card p-6 space-y-4">
-              <h3 className="text-xs font-mono uppercase tracking-wider text-zinc-400 font-semibold">
-                Direct Channels
-              </h3>
-
-              <div className="space-y-3 text-xs">
-                <div>
-                  <span className="text-zinc-500 block mb-1">Email</span>
-                  <div className="flex items-center gap-2">
-                    <a
-                      href={`mailto:${selfData.email}`}
-                      className="text-zinc-200 hover:text-white transition-colors font-mono"
-                    >
-                      {selfData.email}
-                    </a>
-                    <button
-                      onClick={handleCopyEmail}
-                      className="text-zinc-500 hover:text-white p-1"
-                      title="Copy email address"
-                    >
-                      {copiedEmail ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
-                    </button>
-                  </div>
-                </div>
-
-                <div>
-                  <span className="text-zinc-500 block mb-1">WhatsApp</span>
-                  <a
-                    href={selfData.socials.whatsapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-emerald-400 hover:text-emerald-300 transition-colors font-mono flex items-center gap-1"
-                  >
-                    <span>+977 9822228722</span>
-                    <ArrowUpRight size={11} />
-                  </a>
-                </div>
-
-                <div>
-                  <span className="text-zinc-500 block mb-1">Location</span>
-                  <span className="text-zinc-300">Lalitpur &amp; Kathmandu, Nepal</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="clean-card p-6">
-              <h4 className="text-xs font-mono uppercase tracking-wider text-zinc-400 font-semibold mb-2">
-                Availability
-              </h4>
-              <p className="text-xs text-zinc-400 leading-relaxed font-light">
-                Open for selected freelance contracts, technical consulting, and software engineering opportunities.
-              </p>
             </div>
           </div>
-        </div>
+          <div>
+            <div className="text-[var(--subtle)] mb-1.5">WhatsApp</div>
+            <a
+              href={selfData.socials.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--foreground)] hover:text-[var(--accent)] inline-flex items-center gap-1"
+            >
+              {selfData.phone} <ArrowUpRight size={13} />
+            </a>
+          </div>
+          <div>
+            <div className="text-[var(--subtle)] mb-1.5">Elsewhere</div>
+            <div className="flex gap-4">
+              <a
+                href={selfData.socials.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--foreground)] hover:text-[var(--accent)] inline-flex items-center gap-1.5"
+              >
+                <FaGithub size={14} /> GitHub
+              </a>
+              <a
+                href={selfData.socials.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--foreground)] hover:text-[var(--accent)] inline-flex items-center gap-1.5"
+              >
+                <FaLinkedin size={14} /> LinkedIn
+              </a>
+            </div>
+          </div>
+          <div>
+            <div className="text-[var(--subtle)] mb-1.5">Based in</div>
+            <div className="text-[var(--foreground)]">Lalitpur, Nepal (UTC+5:45)</div>
+          </div>
+        </aside>
       </div>
     </section>
   );

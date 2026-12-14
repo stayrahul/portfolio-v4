@@ -6,26 +6,29 @@ import { generateStructuredData } from "@/lib/structuredData";
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.rahul.rest"),
   title: {
-    default: "Sushant Kushwaha (Rahul Kushwaha) — Full-Stack Engineer & Product Designer (@stayrahul)",
-    template: "%s | Sushant Kushwaha (Rahul Kushwaha)",
+    default: "Sushant Kushwaha (Rahul Kushwaha / @stayrahul) — BCSIT Undergraduate & Full-Stack Developer",
+    template: "%s | Sushant Kushwaha (Rahul Kushwaha / @stayrahul)",
   },
   description:
-    "Official portfolio of Sushant Kushwaha (formerly Rahul Kushwaha, online handle @stayrahul). Full-stack software engineer and BCSIT undergraduate at Quest International College, building high-performance web applications, scalable backends, and modern interfaces in Nepal.",
+    "Official portfolio of Sushant Kushwaha (a.k.a. Rahul Kushwaha, @stayrahul) — BCSIT undergraduate & full-stack developer in Nepal building Next.js, TypeScript, and PostgreSQL web applications.",
   keywords: [
     "Sushant Kushwaha",
     "Rahul Kushwaha",
@@ -79,7 +82,7 @@ export const metadata: Metadata = {
     url: "https://www.rahul.rest",
     title: "Sushant Kushwaha (Rahul Kushwaha) — Full-Stack Engineer (@stayrahul)",
     description:
-      "Official portfolio of Sushant Kushwaha (formerly Rahul Kushwaha, @stayrahul) — Full-stack engineer and BCSIT undergraduate at Quest International College. Explore 16+ production systems, engineering journey, and design architectures.",
+      "Official portfolio of Sushant Kushwaha (formerly Rahul Kushwaha, @stayrahul) — Full-stack engineer and BCSIT undergraduate at Quest International College. Explore 15+ production systems, engineering journey, and design architectures.",
     siteName: "Sushant Kushwaha (Rahul Kushwaha / @stayrahul)",
     images: [
       {
@@ -122,6 +125,17 @@ export const metadata: Metadata = {
   },
 };
 
+const themeInitScript = `
+  (function () {
+    try {
+      var saved = localStorage.getItem('portfolio-theme');
+      if (saved === 'light') {
+        document.documentElement.classList.add('light');
+      }
+    } catch (e) {}
+  })();
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -130,8 +144,9 @@ export default function RootLayout({
   const jsonLd = generateStructuredData();
 
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <meta
           name="google-site-verification"
           content="aIpOted6tQF9LBMSCdX0zG_Ew8s0W8B3DKBWcb6h8lg"
@@ -146,7 +161,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} antialiased bg-[#050507] text-zinc-100 font-sans`}
+        className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} antialiased bg-[var(--background)] text-[var(--foreground)] font-sans`}
       >
         {children}
       </body>
