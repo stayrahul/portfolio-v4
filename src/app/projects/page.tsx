@@ -5,9 +5,9 @@ import { Navbar } from "@/components/ui/Navbar";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
-  title: "Projects & Engineering Archive | Sushant Kushwaha (Rahul Kushwaha / @stayrahul)",
+  title: "Projects Archive",
   description:
-    "Explore 15+ commercial platforms, civic systems, developer tools, and portfolio architectures built by Sushant Kushwaha (formerly Rahul Kushwaha, @stayrahul).",
+    "Explore 15+ web apps, civic portals, and client projects built by Sushant Kushwaha (Rahul Kushwaha / @stayrahul) with Next.js and TypeScript.",
   alternates: {
     canonical: "https://www.rahul.rest/projects",
   },

@@ -5,9 +5,9 @@ import { Navbar } from "@/components/ui/Navbar";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
-  title: "Contact & Inquiries | Sushant Kushwaha (Rahul Kushwaha / @stayrahul)",
+  title: "Contact",
   description:
-    "Direct communication channels for Sushant Kushwaha (formerly Rahul Kushwaha, @stayrahul). Inquire about web projects, full-stack engineering contracts, or technical consulting.",
+    "Contact Sushant Kushwaha (Rahul Kushwaha / @stayrahul) for internships, freelance web development, or full-stack Next.js projects in Nepal.",
   alternates: {
     canonical: "https://www.rahul.rest/contact",
   },

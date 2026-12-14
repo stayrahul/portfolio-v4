@@ -24,11 +24,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.rahul.rest"),
   title: {
-    default: "Sushant Kushwaha (Rahul Kushwaha / @stayrahul) — BCSIT Undergraduate & Full-Stack Developer",
-    template: "%s | Sushant Kushwaha (Rahul Kushwaha / @stayrahul)",
+    default: "Sushant Kushwaha (Rahul Kushwaha / @stayrahul) — Developer",
+    template: "%s | Sushant Kushwaha (@stayrahul)",
   },
   description:
-    "Official portfolio of Sushant Kushwaha (a.k.a. Rahul Kushwaha, @stayrahul) — BCSIT undergraduate & full-stack developer in Nepal building Next.js, TypeScript, and PostgreSQL web applications.",
+    "Portfolio of Sushant Kushwaha (Rahul Kushwaha / @stayrahul), BCSIT undergraduate & full-stack developer in Nepal building Next.js web apps.",
   keywords: [
     "Sushant Kushwaha",
     "Rahul Kushwaha",

@@ -5,9 +5,9 @@ import { Navbar } from "@/components/ui/Navbar";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
-  title: "Education & Background | Sushant Kushwaha (Rahul Kushwaha / @stayrahul)",
+  title: "Education & Journey",
   description:
-    "Complete academic credentials of Sushant Kushwaha (formerly Rahul Kushwaha, @stayrahul): BCSIT at Quest International College, +2 Science at CCRC Kathmandu, and SEE at Adhunik Hetauda.",
+    "Academic background of Sushant Kushwaha (Rahul Kushwaha / @stayrahul): BCSIT at Quest College Lalitpur, +2 Science at CCRC, and SEE in Hetauda.",
   alternates: {
     canonical: "https://www.rahul.rest/journey",
   },
